@@ -1,0 +1,13 @@
+import { writeFile, mkdir } from 'node:fs/promises';
+const endpoint = 'https://barmisaki-cms.discord-shift-relay.workers.dev/public/build.json';
+const response = await fetch(`${endpoint}?t=${Date.now()}`, {signal:AbortSignal.timeout(20000), cache:'no-store'});
+if (!response.ok) throw Error(`CMS: HTTP ${response.status}. Existing production is unchanged.`);
+const {siteData, homeSettings, version} = await response.json();
+if (!siteData?.casts?.length || !Array.isArray(siteData.news) || !homeSettings?.settings || !homeSettings.heroSlides?.length || !homeSettings.storeSlides?.length || !Number.isFinite(version?.revision)) throw Error('Invalid CMS publication');
+const blocked = /kurage|ninaniumu|_saint_daphne|daphne|ダフネ|ニーナ|965d69cf|4047536b/i;
+if (blocked.test(JSON.stringify(siteData))) throw Error('Excluded members found in CMS publication');
+await mkdir('app/generated',{recursive:true});
+await writeFile('app/generated/site-data.json',JSON.stringify(siteData,null,2)+'\n');
+await writeFile('app/generated/home-settings.json',JSON.stringify(homeSettings,null,2)+'\n');
+await writeFile('public/cms-version.json',JSON.stringify(version)+'\n');
+console.log(`CMS revision ${version.revision}: ${siteData.casts.length} members, ${siteData.news.length} notices.`);

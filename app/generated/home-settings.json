@@ -1,0 +1,979 @@
+{
+  "settings": {
+    "houseRules": [
+      "40MB以上のアバター",
+      "他のお客様やキャストへの迷惑行為",
+      "版権アバターの使用",
+      "イベント中のキャストへのフレンド申請",
+      "過度なパーティクルや音の出るアバター"
+    ],
+    "joinNote": "キャスト・スタッフがインスタンスから落ちてしまった場合は、キャスト・スタッフの再入場を優先させていただきます。",
+    "joinOpen": "インスタンスの開放（22:50）と同時にご参加いただけます。",
+    "joinSteps": [
+      [
+        "インスタンスリーダーへフレンド申請",
+        "営業当日のインスタンスリーダーは、BarMisaki公式Xでご案内します。案内されたインスタンスリーダーへ、VRChatでフレンド申請をお願いします。",
+        "https://x.com/BarMisaki_VRC",
+        "公式Xを見る"
+      ],
+      [
+        "抽選に応募",
+        "公式Xで案内される抽選システムから応募します。",
+        "https://minatoto552.github.io/bar-misaki-lottery/?release=e30fde0#/lottery",
+        "抽選に応募する"
+      ],
+      [
+        "抽選結果を確認してRequest Invite",
+        "当選した方は22:40〜22:50に、当日のインスタンスリーダーへRequest Inviteしてください。抽選とは別に、当日リクイン枠をご用意する場合があります。"
+      ]
+    ],
+    "links": {
+      "x": "https://x.com/BarMisaki_VRC",
+      "vrchat": "https://vrc.group/BARMIS.9013",
+      "lottery": "https://minatoto552.github.io/bar-misaki-lottery/?release=e30fde0#/lottery",
+      "misaki": "https://visiontokyo.booth.pm/items/8325804",
+      "vision": "https://x.com/VisionTokyo2026?s=20",
+      "misakiPv": "https://www.youtube.com/watch?v=Ubmy48zaJAI",
+      "designer": "https://x.com/Nya_rl"
+    },
+    "recruitment": {
+      "cast": true,
+      "staff": false,
+      "castApplicationUrl": "https://barmisaki-recruit.discord-shift-relay.workers.dev/"
+    },
+    "siteFacts": [
+      [
+        "開催",
+        "月2回",
+        "不定期開催"
+      ],
+      [
+        "時間",
+        "22:50—24:00",
+        "22:40 当選者入場"
+      ],
+      [
+        "席",
+        "1 : 2",
+        "キャスト1名／お客様2名"
+      ],
+      [
+        "入替",
+        "二部入替制",
+        ""
+      ]
+    ],
+    "heroInterval": 5000,
+    "storeInterval": 5000,
+    "storeNote": "※写真は2号店の店内です。",
+    "storeDescription": "キャスト1名がお客様2名をおもてなしする、二部入替制のBarです。次回の営業日と当日のインスタンスリーダーは、公式Xの最新告知をご確認ください。",
+    "joinDescription": "営業日ごとに、リクイン制かJOIN制かを公式Xでご案内します。",
+    "misakiDescription": "スタイリッシュな佇まいと、思わず惹かれるやわらかな表情。そのどちらも楽しめるアバターです。\n海咲ちゃんも、海咲くんも、あなたの期待通りの姿になってくれるはずです。",
+    "pvCaption": "海咲 -Misaki- 公式プロモーションPV（VISION TOKYO / PV Production：あれ。）",
+    "createdBy": "VISION TOKYO / BLUESTELLA",
+    "designerName": "甘音しぃら",
+    "castExcerpt": [
+      "567a0085-0c78-46be-810b-f1c2a36aa161",
+      "2f922da8-44bd-48f9-a82b-33fbc4c0f9b3",
+      "91bc0aad-2f6d-4864-a93f-a752c4471218",
+      "531cfbd5-19aa-4a80-94a7-c7a7d5acae81",
+      "e1054fd9-74c3-4b14-9260-dfce4c4d1e7d",
+      "cefef70d-fb67-414f-8d24-5ea921f37a2b",
+      "6bdd81dd-15e1-4a26-a5c5-cc930dca1774",
+      "71157238-b58b-474f-af66-1609742ab404",
+      "d6eea9d2-5115-4ba5-a29b-7600d46f7332",
+      "d9021175-d4e7-4d7d-a45a-3b9e1a63d64b",
+      "b7087db2-8613-4164-8509-497c121c8915",
+      "d4cd853d-f031-4bbb-b665-f72dd923ac27"
+    ]
+  },
+  "menu": {
+    "colorTwin": {
+      "name": "カラーツイン",
+      "lead": "好きな2色を組み合わせ、炭酸と媚薬の有無を選べるカスタムカクテル。同じ色の組み合わせも選べます。",
+      "colors": [
+        {
+          "name": "赤",
+          "hex": "#c8202b"
+        },
+        {
+          "name": "青",
+          "hex": "#2c55c4"
+        },
+        {
+          "name": "緑",
+          "hex": "#2e9a63"
+        },
+        {
+          "name": "白",
+          "hex": "#f6f3f1"
+        },
+        {
+          "name": "黒",
+          "hex": "#241f22"
+        }
+      ],
+      "options": [
+        "炭酸",
+        "媚薬"
+      ],
+      "patterns": 100
+    },
+    "juices": [
+      {
+        "name": "いちごみるく",
+        "photo": "/menu/strawberry-milk.webp",
+        "temperature": true
+      },
+      {
+        "name": "抹茶ラテ",
+        "photo": "/menu/matcha-latte.webp",
+        "temperature": true
+      },
+      {
+        "name": "クリームソーダ",
+        "photo": "/menu/cream-soda.webp"
+      },
+      {
+        "name": "ストロベリーソーダ",
+        "photo": "/menu/strawberry-soda.webp"
+      },
+      {
+        "name": "スミレラテ",
+        "photo": "/menu/sumire-latte.webp"
+      },
+      {
+        "name": "ネモフィラソーダ",
+        "photo": "/menu/nemophila-soda.webp"
+      },
+      {
+        "name": "マシュマロ兎",
+        "photo": "/menu/marshmallow-rabbit.webp"
+      },
+      {
+        "name": "空のクリームマカロン",
+        "photo": "/menu/sky-macaron.webp"
+      }
+    ],
+    "foods": [
+      {
+        "name": "カクテルシュリンプ",
+        "photo": "/menu/shrimp.webp"
+      },
+      {
+        "name": "クラッカー＆ディップ",
+        "photo": "/menu/crackers.webp"
+      },
+      {
+        "name": "ブルスケッタ",
+        "photo": "/menu/bruschetta.webp"
+      },
+      {
+        "name": "ミックスナッツ",
+        "photo": "/menu/nuts.webp"
+      }
+    ]
+  },
+  "heroSlides": [
+    {
+      "name": "なべち！",
+      "src": "/home/hero-nabechi-1600.webp",
+      "small": "/home/hero-nabechi-900.webp",
+      "face": {
+        "x": 0.43,
+        "y": 0.24
+      },
+      "tint": "#f3edea",
+      "pc": {
+        "x": 0.5,
+        "y": 0.4,
+        "z": 1
+      },
+      "sp": {
+        "x": 0.5,
+        "y": 0.3,
+        "z": 1.55
+      },
+      "id": "hero-0",
+      "memberId": "567a0085-0c78-46be-810b-f1c2a36aa161",
+      "enabled": true
+    },
+    {
+      "name": "ゆらぎ・L",
+      "src": "/home/hero-yuragi-l-1600.webp",
+      "small": "/home/hero-yuragi-l-900.webp",
+      "face": {
+        "x": 0.47,
+        "y": 0.24
+      },
+      "tint": "#f3ecef",
+      "pc": {
+        "x": 0.5,
+        "y": 0.4,
+        "z": 1
+      },
+      "sp": {
+        "x": 0.5,
+        "y": 0.3,
+        "z": 1.55
+      },
+      "id": "hero-2",
+      "memberId": "2f922da8-44bd-48f9-a82b-33fbc4c0f9b3",
+      "enabled": true
+    },
+    {
+      "name": "みな_とと",
+      "src": "/home/hero-slide-4-1600.webp",
+      "small": "/home/hero-slide-4-900.webp",
+      "ratio": 0.5625,
+      "face": {
+        "x": 0.74,
+        "y": 0.36
+      },
+      "tint": "#f2ecec",
+      "pc": {
+        "x": 0.5,
+        "y": 0.42,
+        "z": 1.85
+      },
+      "sp": {
+        "x": 0.5,
+        "y": 0.38,
+        "z": 3.2
+      },
+      "id": "hero-3",
+      "memberId": "9fb4fc14-1a97-4504-b856-dc9a641aedcf",
+      "enabled": true
+    },
+    {
+      "name": "りんごぼーろ",
+      "src": "/home/hero-slide-2-1600.webp",
+      "small": "/home/hero-slide-2-900.webp",
+      "ratio": 0.5625,
+      "face": {
+        "x": 0.73,
+        "y": 0.45
+      },
+      "tint": "#ececec",
+      "pc": {
+        "x": 0.5,
+        "y": 0.42,
+        "z": 1.85
+      },
+      "sp": {
+        "x": 0.5,
+        "y": 0.38,
+        "z": 3.2
+      },
+      "id": "hero-5",
+      "memberId": "66b57bdb-dff8-4fbb-a3ac-8d639507aec1",
+      "enabled": true
+    },
+    {
+      "name": "J1R0K3N",
+      "src": "/home/hero-slide-1-1600.webp",
+      "small": "/home/hero-slide-1-900.webp",
+      "ratio": 0.5625,
+      "face": {
+        "x": 0.745,
+        "y": 0.32
+      },
+      "tint": "#eeebf1",
+      "pc": {
+        "x": 0.5,
+        "y": 0.42,
+        "z": 1.85
+      },
+      "sp": {
+        "x": 0.5,
+        "y": 0.38,
+        "z": 3.2
+      },
+      "id": "hero-1",
+      "memberId": "45702dd9-cb78-4a5d-85a1-21e71c0ca0a8",
+      "enabled": true
+    },
+    {
+      "name": "眠猫なつね",
+      "src": "/home/hero-nemuri-neko-natsune-1600.webp",
+      "small": "/home/hero-nemuri-neko-natsune-900.webp",
+      "face": {
+        "x": 0.48,
+        "y": 0.3
+      },
+      "tint": "#efebe8",
+      "pc": {
+        "x": 0.5,
+        "y": 0.42,
+        "z": 1
+      },
+      "sp": {
+        "x": 0.5,
+        "y": 0.32,
+        "z": 1.55
+      },
+      "id": "hero-4",
+      "memberId": "531cfbd5-19aa-4a80-94a7-c7a7d5acae81",
+      "enabled": true
+    },
+    {
+      "name": "はとたろ",
+      "src": "/home/hero-hatotaro-1600.webp",
+      "small": "/home/hero-hatotaro-900.webp",
+      "face": {
+        "x": 0.52,
+        "y": 0.3
+      },
+      "tint": "#f2ebe5",
+      "pc": {
+        "x": 0.5,
+        "y": 0.42,
+        "z": 1
+      },
+      "sp": {
+        "x": 0.5,
+        "y": 0.32,
+        "z": 1.5
+      },
+      "id": "hero-6",
+      "memberId": "cefef70d-fb67-414f-8d24-5ea921f37a2b",
+      "enabled": true
+    },
+    {
+      "name": "ayadora",
+      "src": "/home/hero-slide-3-1600.webp",
+      "small": "/home/hero-slide-3-900.webp",
+      "ratio": 0.5625,
+      "face": {
+        "x": 0.81,
+        "y": 0.3
+      },
+      "tint": "#f2e7eb",
+      "pc": {
+        "x": 0.5,
+        "y": 0.42,
+        "z": 1.85
+      },
+      "sp": {
+        "x": 0.5,
+        "y": 0.38,
+        "z": 3.2
+      },
+      "id": "hero-7",
+      "memberId": "d6eea9d2-5115-4ba5-a29b-7600d46f7332",
+      "enabled": true
+    },
+    {
+      "name": "けろ__",
+      "src": "/home/hero-kero-2-1600.webp",
+      "small": "/home/hero-kero-2-900.webp",
+      "face": {
+        "x": 0.43,
+        "y": 0.17
+      },
+      "tint": "#efeaec",
+      "pc": {
+        "x": 0.5,
+        "y": 0.36,
+        "z": 1
+      },
+      "sp": {
+        "x": 0.5,
+        "y": 0.26,
+        "z": 1.55
+      },
+      "id": "hero-8",
+      "memberId": "91bc0aad-2f6d-4864-a93f-a752c4471218",
+      "enabled": true
+    },
+    {
+      "name": "雪空すばる",
+      "src": "/home/hero-slide-5-1600.webp",
+      "small": "/home/hero-slide-5-900.webp",
+      "ratio": 0.5625,
+      "face": {
+        "x": 0.575,
+        "y": 0.46
+      },
+      "tint": "#eaeef2",
+      "pc": {
+        "x": 0.5,
+        "y": 0.42,
+        "z": 1.85
+      },
+      "sp": {
+        "x": 0.5,
+        "y": 0.38,
+        "z": 3.2
+      },
+      "id": "hero-9",
+      "memberId": "b7087db2-8613-4164-8509-497c121c8915",
+      "enabled": true
+    }
+  ],
+  "storeSlides": [
+    {
+      "name": "store-04",
+      "alt": "BarMisakiのカウンター席",
+      "id": "store-0",
+      "src": "/home/store-04-1800.webp",
+      "small": "/home/store-04-960.webp",
+      "enabled": true,
+      "position": "50% 50%"
+    },
+    {
+      "name": "store-01",
+      "alt": "BarMisakiのラウンジ",
+      "id": "store-1",
+      "src": "/home/store-01-1800.webp",
+      "small": "/home/store-01-960.webp",
+      "enabled": true,
+      "position": "50% 50%"
+    },
+    {
+      "name": "store-03",
+      "alt": "BarMisakiのボックス席",
+      "id": "store-2",
+      "src": "/home/store-03-1800.webp",
+      "small": "/home/store-03-960.webp",
+      "enabled": true,
+      "position": "50% 50%"
+    },
+    {
+      "name": "store-02",
+      "alt": "BarMisakiの店内",
+      "id": "store-3",
+      "src": "/home/store-02-1800.webp",
+      "small": "/home/store-02-960.webp",
+      "enabled": true,
+      "position": "50% 50%"
+    },
+    {
+      "name": "store-07",
+      "alt": "BarMisakiの個室",
+      "id": "store-4",
+      "src": "/home/store-07-1800.webp",
+      "small": "/home/store-07-960.webp",
+      "enabled": true,
+      "position": "50% 50%"
+    }
+  ],
+  "memberMedia": {
+    "567a0085-0c78-46be-810b-f1c2a36aa161": {
+      "name": "なべち！",
+      "photos": [
+        {
+          "card": "/cast/1st/nabechi-card.webp",
+          "full": "/cast/1st/nabechi-lossless.webp"
+        }
+      ],
+      "list": {
+        "pc": "/cast-list/nabechi-pc.webp",
+        "sp": "/cast-list/nabechi-sp.webp"
+      },
+      "requestUrl": ""
+    },
+    "479681b1-5282-46f2-9b40-9bc970706a7c": {
+      "name": "みすず",
+      "photos": [
+        {
+          "card": "/cast/1st/misuzu-card.webp",
+          "full": "/cast/1st/misuzu-lossless.webp"
+        }
+      ],
+      "list": {
+        "pc": "/cast-list/misuzu-pc.webp",
+        "sp": "/cast-list/misuzu-sp.webp"
+      },
+      "requestUrl": ""
+    },
+    "b2afc3d2-fe80-4e5c-a932-51aa9cc226e0": {
+      "name": "くりん",
+      "photos": [
+        {
+          "card": "/cast/1st/kurin-card.webp",
+          "full": "/cast/1st/kurin-lossless.webp"
+        }
+      ],
+      "list": {
+        "pc": "/cast-list/kurin-pc.webp",
+        "sp": "/cast-list/kurin-sp.webp"
+      },
+      "requestUrl": ""
+    },
+    "2f922da8-44bd-48f9-a82b-33fbc4c0f9b3": {
+      "name": "ゆらぎ・L",
+      "photos": [
+        {
+          "card": "/cast/1st/yuragi-l-card.webp",
+          "full": "/cast/1st/yuragi-l-lossless.webp"
+        }
+      ],
+      "list": {
+        "pc": "/cast-list/yuragi-l-pc.webp",
+        "sp": "/cast-list/yuragi-l-sp.webp"
+      },
+      "requestUrl": "https://vrchat.com/home/user/usr_0b6dd151-0eb2-48ef-90c2-40b19c4a4d58"
+    },
+    "a1edf208-74df-4ba0-85ec-76d4803c7e79": {
+      "name": "たま",
+      "photos": [
+        {
+          "card": "/cast/1st/tama-card.webp",
+          "full": "/cast/1st/tama-lossless.webp"
+        }
+      ],
+      "list": {
+        "pc": "/cast-list/tama-pc.webp",
+        "sp": "/cast-list/tama-sp.webp"
+      },
+      "requestUrl": ""
+    },
+    "6bdd81dd-15e1-4a26-a5c5-cc930dca1774": {
+      "name": "akiyuki0721",
+      "photos": [
+        {
+          "card": "/cast/1st/akiyuki0721-card.webp",
+          "full": "/cast/1st/akiyuki0721-lossless.webp"
+        }
+      ],
+      "list": {
+        "pc": "/cast-list/akiyuki0721-pc.webp",
+        "sp": "/cast-list/akiyuki0721-sp.webp"
+      },
+      "requestUrl": ""
+    },
+    "a701a214-15d2-44c8-835a-2627f02fb9b8": {
+      "name": "べあ",
+      "photos": [
+        {
+          "card": "/cast/1st/bear-card.webp",
+          "full": "/cast/1st/bear-lossless.webp"
+        }
+      ],
+      "list": {
+        "pc": "/cast-list/bear-pc.webp",
+        "sp": "/cast-list/bear-sp.webp"
+      },
+      "requestUrl": ""
+    },
+    "66b57bdb-dff8-4fbb-a3ac-8d639507aec1": {
+      "name": "りんごぼーろ",
+      "photos": [
+        {
+          "card": "/cast/1st/ringoboro-card.webp",
+          "full": "/cast/1st/ringoboro-lossless.webp"
+        },
+        {
+          "card": "/cast/1st/ringoboro-2-card.webp",
+          "full": "/cast/1st/ringoboro-2-lossless.webp"
+        }
+      ],
+      "list": {
+        "pc": "/cast-list/ringoboro-pc.webp",
+        "sp": "/cast-list/ringoboro-sp.webp"
+      },
+      "requestUrl": ""
+    },
+    "71157238-b58b-474f-af66-1609742ab404": {
+      "name": "セッチャン",
+      "photos": [
+        {
+          "card": "/cast/1st/secchan-card.webp",
+          "full": "/cast/1st/secchan-lossless.webp"
+        }
+      ],
+      "list": {
+        "pc": "/cast-list/secchan-pc.webp",
+        "sp": "/cast-list/secchan-sp.webp"
+      },
+      "requestUrl": ""
+    },
+    "c45095b8-7b22-46a6-b6d9-0d432133fd5e": {
+      "name": "桜庭ルイ",
+      "photos": [
+        {
+          "card": "/cast/staff/sakuraba-rui-card.webp",
+          "full": "/cast/staff/sakuraba-rui-lossless.webp"
+        }
+      ],
+      "list": {
+        "pc": "/cast-list/sakuraba-rui-pc.webp",
+        "sp": "/cast-list/sakuraba-rui-sp.webp"
+      },
+      "requestUrl": "https://vrchat.com/home/user/usr_62df373b-7b8c-4acd-b02d-0aa5a985778b"
+    },
+    "9fb4fc14-1a97-4504-b856-dc9a641aedcf": {
+      "name": "みな_とと",
+      "photos": [
+        {
+          "card": "/cast/staff/mina-toto-card.webp",
+          "full": "/cast/staff/mina-toto-lossless.webp"
+        }
+      ],
+      "list": {
+        "pc": "/cast-list/mina-toto-pc.webp",
+        "sp": "/cast-list/mina-toto-sp.webp"
+      },
+      "requestUrl": "https://vrchat.com/home/user/usr_95986bdb-3778-4e2e-a37e-f8f5b857bc81"
+    },
+    "0db28e47-6c06-4a25-9744-a9df294cc1a4": {
+      "name": "ぽよ",
+      "photos": [
+        {
+          "card": "/cast/staff/poyo-card.webp",
+          "full": "/cast/staff/poyo-lossless.webp"
+        }
+      ],
+      "list": {
+        "pc": "/cast-list/poyo-pc.webp",
+        "sp": "/cast-list/poyo-sp.webp"
+      },
+      "requestUrl": ""
+    },
+    "538913d5-4da1-4510-8bfb-ada0165b6901": {
+      "name": "春風桜華",
+      "photos": [
+        {
+          "card": "/cast/hana/harukaze-ouka.jpg",
+          "full": "/cast/hana/harukaze-ouka.jpg"
+        }
+      ],
+      "list": {
+        "pc": "/cast-list/harukaze-ouka-pc.webp",
+        "sp": "/cast-list/harukaze-ouka-sp.webp"
+      },
+      "requestUrl": ""
+    },
+    "e1054fd9-74c3-4b14-9260-dfce4c4d1e7d": {
+      "name": "雪都yukito",
+      "photos": [
+        {
+          "card": "/cast/hana/yukito-3-card.webp",
+          "full": "/cast/hana/yukito-3-lossless.webp"
+        },
+        {
+          "card": "/cast/hana/yukito-2-card.webp",
+          "full": "/cast/hana/yukito-2-lossless.webp"
+        }
+      ],
+      "list": {
+        "pc": "/cast-list/yukito-3-pc.webp",
+        "sp": "/cast-list/yukito-3-sp.webp"
+      },
+      "requestUrl": ""
+    },
+    "91bc0aad-2f6d-4864-a93f-a752c4471218": {
+      "name": "けろ__",
+      "photos": [
+        {
+          "card": "/cast/hana/kero-3-card.webp",
+          "full": "/cast/hana/kero-3-lossless.webp"
+        },
+        {
+          "card": "/cast/hana/kero-2-card.webp",
+          "full": "/cast/hana/kero-2-lossless.webp"
+        }
+      ],
+      "list": {
+        "pc": "/cast-list/kero-3-pc.webp",
+        "sp": "/cast-list/kero-3-sp.webp"
+      },
+      "requestUrl": ""
+    },
+    "6dc0aef8-e53e-442a-a65e-a3fc75a4f9c1": {
+      "name": "ReruCh1",
+      "photos": [
+        {
+          "card": "/cast/hana/reruch1-card.webp",
+          "full": "/cast/hana/reruch1-lossless.webp"
+        }
+      ],
+      "list": {
+        "pc": "/cast-list/reruch1-pc.webp",
+        "sp": "/cast-list/reruch1-sp.webp"
+      },
+      "requestUrl": ""
+    },
+    "d6eea9d2-5115-4ba5-a29b-7600d46f7332": {
+      "name": "ayadora",
+      "photos": [
+        {
+          "card": "/cast/hana/ayadora-card.webp",
+          "full": "/cast/hana/ayadora-lossless.webp"
+        }
+      ],
+      "list": {
+        "pc": "/cast-list/ayadora-pc.webp",
+        "sp": "/cast-list/ayadora-sp.webp"
+      },
+      "requestUrl": ""
+    },
+    "8857f19f-9b44-4970-9430-8a772246ab29": {
+      "name": "くろとら96",
+      "photos": [
+        {
+          "card": "/cast/staff/kurotora96-card.webp",
+          "full": "/cast/staff/kurotora96-lossless.webp"
+        }
+      ],
+      "list": {
+        "pc": "/cast-list/kurotora96-pc.webp",
+        "sp": "/cast-list/kurotora96-sp.webp"
+      },
+      "requestUrl": ""
+    },
+    "d4cd853d-f031-4bbb-b665-f72dd923ac27": {
+      "name": "papiko papi",
+      "photos": [
+        {
+          "card": "/cast/hana/papiko-papi-card.webp",
+          "full": "/cast/hana/papiko-papi-lossless.webp"
+        }
+      ],
+      "list": {
+        "pc": "/cast-list/papiko-papi-pc.webp",
+        "sp": "/cast-list/papiko-papi-sp.webp"
+      },
+      "requestUrl": ""
+    },
+    "7559e790-c839-4fa7-a04e-58b1d103841d": {
+      "name": "フジジ_Ge",
+      "photos": [
+        {
+          "card": "/cast/staff/fujiji-ge-card.webp",
+          "full": "/cast/staff/fujiji-ge-lossless.webp"
+        }
+      ],
+      "list": {
+        "pc": "/cast-list/fujiji-ge-pc.webp",
+        "sp": "/cast-list/fujiji-ge-sp.webp"
+      },
+      "requestUrl": "https://x.com/wvS9ISGLRB42844"
+    },
+    "cefef70d-fb67-414f-8d24-5ea921f37a2b": {
+      "name": "はとたろ",
+      "photos": [
+        {
+          "card": "/cast/hana/hatotaro-card.webp",
+          "full": "/cast/hana/hatotaro-lossless.webp"
+        }
+      ],
+      "list": {
+        "pc": "/cast-list/hatotaro-pc.webp",
+        "sp": "/cast-list/hatotaro-sp.webp"
+      },
+      "requestUrl": ""
+    },
+    "ad02fe90-7dca-4e8c-9ebe-5768af0bfa74": {
+      "name": "Slium",
+      "photos": [
+        {
+          "card": "/cast/hana/slium-card.webp",
+          "full": "/cast/hana/slium-lossless.webp"
+        }
+      ],
+      "list": {
+        "pc": "/cast-list/slium-pc.webp",
+        "sp": "/cast-list/slium-sp.webp"
+      },
+      "requestUrl": ""
+    },
+    "45702dd9-cb78-4a5d-85a1-21e71c0ca0a8": {
+      "name": "J1R0K3N",
+      "photos": [
+        {
+          "card": "/cast/staff/j1r0k3n.webp",
+          "full": "/cast/staff/j1r0k3n.webp"
+        }
+      ],
+      "list": {
+        "pc": "/cast-list/j1r0k3n-pc.webp",
+        "sp": "/cast-list/j1r0k3n-sp.webp"
+      },
+      "requestUrl": ""
+    },
+    "f172e0a1-1035-47cd-99c9-67dae115119f": {
+      "name": "ビタミンC不足",
+      "photos": [
+        {
+          "card": "/cast/hana/vitamin-c-card.webp",
+          "full": "/cast/hana/vitamin-c-lossless.webp"
+        }
+      ],
+      "list": {
+        "pc": "/cast-list/vitamin-c-pc.webp",
+        "sp": "/cast-list/vitamin-c-sp.webp"
+      },
+      "requestUrl": ""
+    },
+    "d9021175-d4e7-4d7d-a45a-3b9e1a63d64b": {
+      "name": "辻_tsuji",
+      "photos": [
+        {
+          "card": "/cast/hana/tsuji-card.webp",
+          "full": "/cast/hana/tsuji-lossless.webp"
+        }
+      ],
+      "list": {
+        "pc": "/cast-list/tsuji-pc.webp",
+        "sp": "/cast-list/tsuji-sp.webp"
+      },
+      "requestUrl": ""
+    },
+    "531cfbd5-19aa-4a80-94a7-c7a7d5acae81": {
+      "name": "眠猫なつね",
+      "photos": [
+        {
+          "card": "/cast/hana/nemuri-neko-natsune-card.webp",
+          "full": "/cast/hana/nemuri-neko-natsune-lossless.webp"
+        }
+      ],
+      "list": {
+        "pc": "/cast-list/nemuri-neko-natsune-pc.webp",
+        "sp": "/cast-list/nemuri-neko-natsune-sp.webp"
+      },
+      "requestUrl": ""
+    },
+    "b7087db2-8613-4164-8509-497c121c8915": {
+      "name": "雪空すばる",
+      "photos": [
+        {
+          "card": "/cast/hana/yukisora-subaru-card.webp",
+          "full": "/cast/hana/yukisora-subaru-lossless.webp"
+        }
+      ],
+      "list": {
+        "pc": "/cast-list/yukisora-subaru-pc.webp",
+        "sp": "/cast-list/yukisora-subaru-sp.webp"
+      },
+      "requestUrl": ""
+    },
+    "b84966a9-3ea5-43e7-962b-22a6a60e4954": {
+      "name": "りゅー16",
+      "photos": [
+        {
+          "card": "/cast/hana/ryu-16-card.webp",
+          "full": "/cast/hana/ryu-16-lossless.webp"
+        }
+      ],
+      "list": {
+        "pc": "/cast-list/ryu-16-pc.webp",
+        "sp": "/cast-list/ryu-16-sp.webp"
+      },
+      "requestUrl": ""
+    },
+    "2ee2bd51-62b5-4a69-bd32-abf0b514541f": {
+      "name": "vimヲ",
+      "photos": [
+        {
+          "card": "/cast/staff/vimwo-card.webp",
+          "full": "/cast/staff/vimwo-lossless.webp"
+        }
+      ],
+      "list": {
+        "pc": "/cast-list/vimwo-pc.webp",
+        "sp": "/cast-list/vimwo-sp.webp"
+      },
+      "requestUrl": ""
+    },
+    "5d834c97-43c5-43f0-8ca3-b40964642224": {
+      "name": "あるふぉんす",
+      "photos": [
+        {
+          "card": "/cast/hana-late/alphonse-card.webp",
+          "full": "/cast/hana-late/alphonse-lossless.webp"
+        }
+      ],
+      "list": {
+        "pc": "/cast-list/alphonse-pc.webp",
+        "sp": "/cast-list/alphonse-sp.webp"
+      },
+      "requestUrl": ""
+    },
+    "c51981c1-e877-47f8-8730-69464527844f": {
+      "name": "東雲つばき",
+      "photos": [
+        {
+          "card": "/cast/hana-late/shinonome-tsubaki-card.webp",
+          "full": "/cast/hana-late/shinonome-tsubaki-lossless.webp"
+        }
+      ],
+      "list": {
+        "pc": "/cast-list/shinonome-tsubaki-pc.webp",
+        "sp": "/cast-list/shinonome-tsubaki-sp.webp"
+      },
+      "requestUrl": ""
+    },
+    "b717e5f5-e01b-4e43-962a-a95fe5b9aa1d": {
+      "name": "ひぃらぎ",
+      "photos": [
+        {
+          "card": "/cast/hana-late/hiiragi-card.webp",
+          "full": "/cast/hana-late/hiiragi-lossless.webp"
+        }
+      ],
+      "list": {
+        "pc": "/cast-list/hiiragi-pc.webp",
+        "sp": "/cast-list/hiiragi-sp.webp"
+      },
+      "requestUrl": ""
+    },
+    "4770c201-ff09-42f6-b58a-f4e86b2ddbd7": {
+      "name": "ゆきてゃ",
+      "photos": [
+        {
+          "card": "/cast/hana-late/yukitya-card.webp",
+          "full": "/cast/hana-late/yukitya-lossless.webp"
+        }
+      ],
+      "list": {
+        "pc": "/cast-list/yukitya-pc.webp",
+        "sp": "/cast-list/yukitya-sp.webp"
+      },
+      "requestUrl": ""
+    },
+    "9db1ae57-a10c-45cc-848b-07c23b7d5cc7": {
+      "name": "流歌",
+      "photos": [
+        {
+          "card": "/cast/staff/ruka-card.webp",
+          "full": "/cast/staff/ruka-lossless.webp"
+        }
+      ],
+      "list": {
+        "pc": "/cast-list/ruka-pc.webp",
+        "sp": "/cast-list/ruka-sp.webp"
+      },
+      "requestUrl": ""
+    },
+    "1e2bb07f-ef01-4e45-8484-2463073eeb23": {
+      "name": "mina",
+      "photos": [
+        {
+          "card": "/cast/hana-late/mina-card.webp",
+          "full": "/cast/hana-late/mina-lossless.webp"
+        }
+      ],
+      "list": {
+        "pc": "/cast-list/mina-pc.webp",
+        "sp": "/cast-list/mina-sp.webp"
+      },
+      "requestUrl": ""
+    },
+    "69071091-a9a1-4d58-9608-8d1c31389848": {
+      "name": "えありーー",
+      "photos": [
+        {
+          "card": "/cast/hana-late/airy-card.webp",
+          "full": "/cast/hana-late/airy-lossless.webp"
+        }
+      ],
+      "list": {
+        "pc": "/cast-list/airy-pc.webp",
+        "sp": "/cast-list/airy-sp.webp"
+      },
+      "requestUrl": ""
+    }
+  }
+}

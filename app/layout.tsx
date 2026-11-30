@@ -1,0 +1,36 @@
+import type { Metadata } from 'next';
+import './globals.css';
+import { withBase } from '@/lib/base-path';
+
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL
+  ?? 'https://barmisaki-official-site.vercel.app';
+
+export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
+  title: 'BarMisaki | VRChat Bar Event',
+  description: 'キャスト＆スタッフ全員が海咲ちゃん。VRChatで月2回開催するBarイベント「BarMisaki」の公式サイトです。',
+  icons: { icon: withBase('/barmisaki-icon-192.png'), apple: withBase('/barmisaki-icon-192.png') },
+  openGraph: {
+    title: 'BarMisaki | VRChat Bar Event',
+    description: 'キャスト＆スタッフ全員が海咲ちゃん。VRChatで過ごす、特別な夜を。',
+    type: 'website',
+    images: [{ url: withBase('/barmisaki-share-card.jpg'), width: 1200, height: 630, alt: 'BarMisakiのロゴと店内' }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'BarMisaki | VRChat Bar Event',
+    description: 'キャスト＆スタッフ全員が海咲ちゃん。VRChatで過ごす、特別な夜を。',
+    images: [withBase('/barmisaki-share-card.jpg')],
+  },
+};
+
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  return <html lang="ja">
+    <head>
+      <link rel="preconnect" href="https://fonts.googleapis.com" />
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
+      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Shippori+Mincho:wght@500;600&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" />
+    </head>
+    <body>{children}</body>
+  </html>;
+}

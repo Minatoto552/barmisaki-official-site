@@ -1,0 +1,112 @@
+/* Shared look for the two pages (home and cast list): off-white ground, pale pink / beige / greige fields,
+   soft charcoal text, BarMisaki red only for the logo and small accents. Notice band, header and footer live here. */
+html:has(main.sx), html:has(main.sx) body { background: #fbf9f7; color-scheme: light; }
+.sx {
+  --bg: #fbf9f7; --pink: #f4e9e8; --beige: #efe5de; --greige: #e4ded9;
+  --ink: #2c2628; --sub: #6e6567; --line: #ddd4d0; --red: #b3121a;
+  --gutter: clamp(20px, 5vw, 80px);
+  --head: 64px; --notice-h: 0px;
+  background: var(--bg); color: var(--ink);
+  font: 400 15px/1.95 "Zen Kaku Gothic New", "Yu Gothic", sans-serif;
+  letter-spacing: .04em;
+}
+.sx:has(.sx-notice) { --notice-h: 38px; }
+body > main.sx { margin-inline: 0; }
+.sx a { color: inherit; text-decoration: none; }
+.sx img { display: block; max-width: 100%; }
+.sx section[id] { scroll-margin-top: var(--head); }
+.sx :focus-visible { outline: 1px solid var(--ink); outline-offset: 4px; }
+.sx p { margin: 0 0 16px; }
+.sx button { font: inherit; color: inherit; }
+
+/* Type and small controls */
+.sx-h1 { margin: 0; font: 500 clamp(20px, 1.8vw, 26px)/1.5 "Shippori Mincho", "Yu Mincho", serif; letter-spacing: .2em; }
+.sx-h2 { margin: 0 0 28px; font: 500 clamp(19px, 1.6vw, 24px)/1.5 "Shippori Mincho", "Yu Mincho", serif; letter-spacing: .18em; }
+.sx-h3 { margin: 40px 0 8px; font: 500 16px/1.6 "Shippori Mincho", "Yu Mincho", serif; letter-spacing: .16em; }
+.sx-lead { margin: 0 0 20px; font: 500 clamp(17px, 1.45vw, 21px)/1.9 "Shippori Mincho", "Yu Mincho", serif; letter-spacing: .1em; }
+.sx-note { font-size: 13px; color: var(--sub); }
+.sx-more { display: inline-flex; align-items: center; gap: 12px; margin-top: 18px; padding: 6px 0; border-bottom: 1px solid var(--ink); font-size: 13px; letter-spacing: .14em; transition: color .25s, border-color .25s, gap .3s; }
+.sx-more svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.2; }
+.sx-more:hover { color: var(--red); border-color: var(--red); gap: 18px; }
+.sx-arrow { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 1px solid rgba(44, 38, 40, .35); border-radius: 50%; background: transparent; color: var(--ink); cursor: pointer; transition: background .25s, color .25s, border-color .25s, opacity .25s; }
+.sx-arrow svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.3; }
+.sx-arrow:hover:not(:disabled) { background: var(--ink); border-color: var(--ink); color: #fff; }
+.sx-arrow:disabled { opacity: .3; cursor: default; }
+
+/* Logo: the white wordmark used as a mask, filled with BarMisaki red */
+.sx-logo { display: block; line-height: 0; }
+.sx-logo span { display: block; width: 104px; aspect-ratio: 518 / 235; background: var(--red); -webkit-mask: url("../../public/brand/barmisaki-wordmark.png") center / contain no-repeat; mask: url("../../public/brand/barmisaki-wordmark.png") center / contain no-repeat; }
+
+/* Notice band: thin, above the header; each notice links to its full text on /news */
+.sx-notice { background: var(--beige); font-size: 12px; letter-spacing: .08em; }
+.sx-notice-bar { display: flex; align-items: center; justify-content: center; gap: 4px; height: var(--notice-h); padding: 0 8px; }
+.sx-notice-title { display: flex; align-items: center; gap: 16px; min-width: 0; max-width: 760px; height: 100%; padding: 0 8px; border: 0; background: none; cursor: pointer; }
+.sx-notice-text { display: flex; gap: 14px; min-width: 0; overflow: hidden; white-space: nowrap; animation: sx-fade .5s ease both; }
+.sx-notice-text span { overflow: hidden; text-overflow: ellipsis; }
+.sx-notice time { flex: none; font-family: "Outfit", sans-serif; color: var(--sub); }
+.sx-notice-toggle { flex: none; padding-bottom: 1px; border-bottom: 1px solid currentColor; font-size: 11px; color: var(--sub); }
+.sx-notice-title:hover .sx-notice-toggle { color: var(--red); }
+.sx-notice-step { display: grid; place-items: center; flex: none; width: 32px; height: 32px; padding: 0; border: 0; background: none; cursor: pointer; color: var(--sub); }
+.sx-notice-step svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.4; }
+.sx-notice-step:hover { color: var(--ink); }
+
+/* Header */
+.sx-header {
+  position: sticky; top: 0; z-index: 20;
+  display: flex; align-items: center; justify-content: space-between;
+  height: var(--head); padding: 0 var(--gutter);
+  background: rgba(251, 249, 247, .92); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(221, 212, 208, .6);
+}
+.sx-menu ul { display: flex; gap: clamp(24px, 3vw, 48px); margin: 0; padding: 0; list-style: none; }
+.sx-menu a { position: relative; display: block; padding: 8px 0; font-size: 13px; letter-spacing: .14em; }
+.sx-menu a::after { content: ""; position: absolute; left: 0; right: 0; bottom: 2px; height: 1px; background: var(--red); transform: scaleX(0); transform-origin: left; transition: transform .35s cubic-bezier(.22, 1, .36, 1); }
+.sx-menu a:hover::after, .sx-menu a:focus-visible::after, .sx-menu a[aria-current="page"]::after { transform: scaleX(1); }
+.sx-burger { display: none; }
+/* X and VRChat group, right of the menu */
+.sx-menu { margin-left: auto; }
+.sx-social { display: flex; align-items: center; gap: 4px; margin: 0 -10px 0 clamp(20px, 2.4vw, 36px); padding: 0; list-style: none; }
+.sx-social a { display: grid; place-items: center; width: 40px; height: 40px; color: var(--ink); transition: color .2s; }
+.sx-social a:hover { color: var(--red); }
+.sx-social svg { width: 17px; height: 17px; }
+.sx-social a[href*="x.com"] svg { width: 15px; height: 15px; fill: currentColor; }
+
+/* Footer */
+.sx-footer { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 20px 48px; padding: 56px var(--gutter) 40px; border-top: 1px solid var(--line); background: var(--bg); font-size: 13px; }
+.sx-footer .sx-logo span { width: 96px; }
+.sx-footer ul { display: flex; flex-wrap: wrap; gap: 8px 28px; margin: 0; padding: 0; list-style: none; }
+.sx-footer a:hover { color: var(--red); }
+.sx-footer-links { justify-content: flex-end; color: var(--sub); }
+.sx-footer small { grid-column: 1 / -1; font-size: 11px; letter-spacing: .1em; color: var(--sub); }
+
+@keyframes sx-fade { from { opacity: 0; transform: translateY(4px); } }
+
+@media (max-width: 900px) {
+  .sx { --head: 56px; }
+  .sx:has(.sx-notice) { --notice-h: 36px; }
+  .sx-notice { font-size: 11px; }
+  .sx-notice-title { gap: 10px; padding: 0 4px; }
+  .sx-notice-text { gap: 8px; }
+  .sx-header { padding: 0 8px 0 20px; }
+  .sx-header .sx-logo span { width: 84px; }
+  .sx-social { order: 1; margin: 0 0 0 auto; gap: 0; }
+  .sx-burger { order: 2; position: relative; display: block; width: 44px; height: 44px; padding: 0; border: 0; background: none; cursor: pointer; }
+  .sx-burger i { position: absolute; left: 12px; right: 12px; height: 1px; background: var(--ink); transition: transform .3s, top .3s; }
+  .sx-burger i:first-child { top: 18px; }
+  .sx-burger i:last-child { top: 25px; }
+  .sx-header[data-open] .sx-burger i:first-child { top: 21.5px; transform: rotate(30deg); }
+  .sx-header[data-open] .sx-burger i:last-child { top: 21.5px; transform: rotate(-30deg); }
+  .sx-menu { position: absolute; top: 100%; left: 0; right: 0; background: rgba(251, 249, 247, .98); border-bottom: 1px solid var(--line); visibility: hidden; opacity: 0; transform: translateY(-6px); transition: opacity .25s, transform .3s, visibility 0s .3s; }
+  .sx-header[data-open] .sx-menu { visibility: visible; opacity: 1; transform: none; transition-delay: 0s; }
+  .sx-menu ul { flex-direction: column; gap: 0; padding: 8px 20px 20px; }
+  .sx-menu a { padding: 14px 0; font-size: 15px; border-bottom: 1px solid var(--line); }
+  .sx-menu a::after { display: none; }
+  .sx-h2 { margin-bottom: 22px; font-size: 20px; }
+  .sx-lead { font-size: 18px; }
+  .sx-footer { grid-template-columns: 1fr; padding: 44px 20px 32px; }
+  .sx-footer-links { justify-content: flex-start; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sx-menu, .sx-burger i, .sx-notice-text { transition: none; animation: none; }
+}

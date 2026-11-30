@@ -1,0 +1,12 @@
+{
+  "_note": "Eye centre (x, y) and face width (w) as fractions of each cast's first photo. Used by scripts/make-cast-list.py.",
+  "kurin": [0.37, 0.40, 0.17], "secchan": [0.50, 0.29, 0.30], "tama": [0.47, 0.31, 0.09], "nabechi": [0.43, 0.24, 0.30],
+  "bear": [0.45, 0.32, 0.25], "misuzu": [0.45, 0.20, 0.28], "yuragi-l": [0.47, 0.24, 0.32], "ringoboro": [0.52, 0.30, 0.15],
+  "akiyuki0721": [0.50, 0.30, 0.28], "sakuraba-rui": [0.40, 0.30, 0.25], "mina-toto": [0.58, 0.08, 0.06], "poyo": [0.51, 0.38, 0.17],
+  "kurotora96": [0.45, 0.45, 0.45], "fujiji-ge": [0.45, 0.55, 0.35], "j1r0k3n": [0.50, 0.30, 0.30], "vimwo": [0.45, 0.35, 0.30],
+  "harukaze-ouka": [0.62, 0.30, 0.10], "yukito-3": [0.40, 0.26, 0.35], "kero-3": [0.56, 0.18, 0.25], "reruch1": [0.52, 0.35, 0.22],
+  "ayadora": [0.45, 0.26, 0.26], "papiko-papi": [0.45, 0.28, 0.18], "hatotaro": [0.52, 0.30, 0.35], "slium": [0.40, 0.32, 0.25],
+  "vitamin-c": [0.37, 0.40, 0.14], "tsuji": [0.53, 0.25, 0.32], "nemuri-neko-natsune": [0.48, 0.30, 0.32], "yukisora-subaru": [0.45, 0.20, 0.30],
+  "ryu-16": [0.55, 0.20, 0.30], "airy": [0.45, 0.45, 0.20], "ruka": [0.45, 0.13, 0.20], "alphonse": [0.45, 0.13, 0.14],
+  "yukitya": [0.50, 0.17, 0.20], "shinonome-tsubaki": [0.45, 0.25, 0.10], "mina": [0.50, 0.20, 0.25], "hiiragi": [0.52, 0.45, 0.15]
+}

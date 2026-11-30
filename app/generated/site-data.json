@@ -1,0 +1,343 @@
+{
+  "syncedAt": "2026-11-30T06:30:30.706Z",
+  "casts": [
+    {
+      "id": "567a0085-0c78-46be-810b-f1c2a36aa161",
+      "name": "なべち！",
+      "generation": "1期生",
+      "role": "CAST",
+      "xUrl": "https://x.com/nqbechi_?s=21",
+      "favorite": "リアクロ、ディズニー、カフェ、音楽、かわいいもの",
+      "message": "いっしょに楽しい時間にしましょう🎶"
+    },
+    {
+      "id": "479681b1-5282-46f2-9b40-9bc970706a7c",
+      "name": "みすず",
+      "generation": "1期生",
+      "role": "CAST",
+      "xUrl": "https://x.com/meilinsub",
+      "favorite": "褐色のお姉さん、TRPG・マダミス、ゲーム、お酒を飲むこと",
+      "message": "皆様と出会えること、\nとても楽しみにしております。"
+    },
+    {
+      "id": "b2afc3d2-fe80-4e5c-a932-51aa9cc226e0",
+      "name": "くりん",
+      "generation": "1期生",
+      "role": "CAST",
+      "xUrl": "https://x.com/kurin0404",
+      "favorite": "ゲーム、お酒、優しいお姉さん、ファミマ、ラーメン",
+      "message": "キャストは初めてで、至らない点もあるかと思いますが、一生懸命頑張りますので、よろしくお願いします！"
+    },
+    {
+      "id": "2f922da8-44bd-48f9-a82b-33fbc4c0f9b3",
+      "name": "ゆらぎ・L",
+      "generation": "1期生",
+      "role": "CAST",
+      "xUrl": "https://x.com/Yuragi_L_VRC",
+      "favorite": "改変、Slashco、チル",
+      "message": "キャスト未経験ですが精一杯頑張ります。\nよろしくお願いします！"
+    },
+    {
+      "id": "a1edf208-74df-4ba0-85ec-76d4803c7e79",
+      "name": "たま",
+      "generation": "1期生",
+      "role": "CAST",
+      "xUrl": "https://x.com/tamasamadayo9?s=11&t=5F8jsbmIV0EjEEJKK07QcQ",
+      "favorite": "お酒",
+      "message": "改変もキャストもまだまだですが頑張ります!"
+    },
+    {
+      "id": "6bdd81dd-15e1-4a26-a5c5-cc930dca1774",
+      "name": "akiyuki0721",
+      "generation": "1期生",
+      "role": "CAST",
+      "xUrl": "",
+      "favorite": "うさぎ",
+      "message": "一緒に海咲を盛り上げていきましょう！よろしくお願いします！"
+    },
+    {
+      "id": "a701a214-15d2-44c8-835a-2627f02fb9b8",
+      "name": "べあ",
+      "generation": "1期生",
+      "role": "CAST",
+      "xUrl": "https://x.com/bear_kuma0514?s=11&t=jM-Wxp-SmK3Y8R8DkAwa5w",
+      "favorite": "ゲーム、鰻",
+      "message": "皆さんと一緒に盛り上げれるよう頑張ります！よろしくお願いいたします🙇"
+    },
+    {
+      "id": "66b57bdb-dff8-4fbb-a3ac-8d639507aec1",
+      "name": "りんごぼーろ",
+      "generation": "1期生",
+      "role": "CAST",
+      "xUrl": "https://x.com/boro_ringo",
+      "favorite": "りんご、わらび餅、リボン、淡い色",
+      "message": "海咲ちゃん大好きです！よろしくお願いします！"
+    },
+    {
+      "id": "71157238-b58b-474f-af66-1609742ab404",
+      "name": "セッチャン",
+      "generation": "1期生",
+      "role": "CAST",
+      "xUrl": "https://x.com/secchanan_vrc",
+      "favorite": "改変、ふにゃおす",
+      "message": "色々な海咲ちゃんが見たいです　皆さんと一緒に頑張っていきたいです"
+    },
+    {
+      "id": "c45095b8-7b22-46a6-b6d9-0d432133fd5e",
+      "name": "桜庭ルイ",
+      "generation": "1期生",
+      "role": "STAFF",
+      "xUrl": "https://x.com/sakura39639",
+      "favorite": "大きいお姉さん、ワールド巡り、写真撮影",
+      "message": "主催として未熟ではありますが頑張ります"
+    },
+    {
+      "id": "9fb4fc14-1a97-4504-b856-dc9a641aedcf",
+      "name": "みな_とと",
+      "generation": "1期生",
+      "role": "STAFF",
+      "xUrl": "https://x.com/Mina_toto03",
+      "favorite": "にじさんじ・APEX・アニメ",
+      "message": "出勤頻度が微妙なので、会えたらラッキー！ぜひ、素敵なひと時をお過ごしください！"
+    },
+    {
+      "id": "0db28e47-6c06-4a25-9744-a9df294cc1a4",
+      "name": "ぽよ",
+      "generation": "1期生",
+      "role": "STAFF",
+      "xUrl": "https://x.com/pride1027",
+      "favorite": "なでなでされる事、ラーメン、油そば",
+      "message": "今回初めてイベントスタッフとして就任する事になりました\"ぽよ\"と申します！\n色々と至らない事もあるかもしれませんが精一杯努力しますのでこれからよろしくお願いいたします！！"
+    },
+    {
+      "id": "538913d5-4da1-4510-8bfb-ada0165b6901",
+      "name": "春風桜華",
+      "generation": "2期生",
+      "role": "CAST",
+      "xUrl": "https://x.com/Ouka_puchi",
+      "favorite": "ゲーム(FPS中心)、アニメ、音楽",
+      "message": "楽しい時間を作れるように頑張ります！！よろしくお願いいたします！"
+    },
+    {
+      "id": "e1054fd9-74c3-4b14-9260-dfce4c4d1e7d",
+      "name": "雪都yukito",
+      "generation": "2期生",
+      "role": "CAST",
+      "xUrl": "https://x.com/yukito_37?s=11&t=ESw0IzHlCBkLflBZq5dv-w",
+      "favorite": "音楽(ロック)・アニメ・写真撮影・ゲーム(APEX・OW等)",
+      "message": "海咲ちゃんの魅力を伝えつつ来店頂いたお客様に楽しんで貰える様精一杯頑張りますのでこれからよろしくお願いします！"
+    },
+    {
+      "id": "91bc0aad-2f6d-4864-a93f-a752c4471218",
+      "name": "けろ__",
+      "generation": "2期生",
+      "role": "CAST",
+      "xUrl": "https://x.com/vrc_ker0?s=11&t=-0QU-n06ouu6Xvg-Pmh6mQ",
+      "favorite": "改変  ディズニー ゲーム",
+      "message": "初めてのキャストですが精一杯頑張ります よろしくお願いいたします"
+    },
+    {
+      "id": "6dc0aef8-e53e-442a-a65e-a3fc75a4f9c1",
+      "name": "ReruCh1",
+      "generation": "2期生",
+      "role": "CAST",
+      "xUrl": "https://x.com/ReruCh1_VRC",
+      "favorite": "ゲーム　雑談　改変　音楽",
+      "message": "来てよかったと思ってもらえるように頑張ります！"
+    },
+    {
+      "id": "d6eea9d2-5115-4ba5-a29b-7600d46f7332",
+      "name": "ayadora",
+      "generation": "2期生",
+      "role": "CAST",
+      "xUrl": "https://x.com/ayadora0411",
+      "favorite": "ゲーム、サカバンバスピス、タバコ",
+      "message": "初めてのキャストですが、また来たいなって思っていただける時間を作れるよう頑張ります。"
+    },
+    {
+      "id": "8857f19f-9b44-4970-9430-8a772246ab29",
+      "name": "くろとら96",
+      "generation": "2期生",
+      "role": "STAFF",
+      "xUrl": "https://x.com/KuroTora96VRC",
+      "favorite": "フロムゲー、考察、チルワ、撫でる事",
+      "message": "イベント自体が初めてで未熟者ですがよろしくお願いします！"
+    },
+    {
+      "id": "d4cd853d-f031-4bbb-b665-f72dd923ac27",
+      "name": "papiko papi",
+      "generation": "2期生",
+      "role": "CAST",
+      "xUrl": "https://x.com/papikopapi0115",
+      "favorite": "イケメン　撫でられること",
+      "message": "たくさん仲良くしてくれると嬉しいです。"
+    },
+    {
+      "id": "7559e790-c839-4fa7-a04e-58b1d103841d",
+      "name": "フジジ_Ge",
+      "generation": "2期生",
+      "role": "STAFF",
+      "xUrl": "https://x.com/wvS9ISGLRB42844",
+      "favorite": "水族館、ラッコ、邦ロック",
+      "message": "皆様に素敵なお時間を過ごしていただけるようサポートさせていただきます。どうぞよろしくお願いします！"
+    },
+    {
+      "id": "cefef70d-fb67-414f-8d24-5ea921f37a2b",
+      "name": "はとたろ",
+      "generation": "2期生",
+      "role": "CAST",
+      "xUrl": "https://x.com/hatotaro_vrc",
+      "favorite": "ゲーム、改変",
+      "message": "人の改変見るの好きなので可愛い海咲ちゃんたくさん見せてください、これからよろしくお願いします"
+    },
+    {
+      "id": "ad02fe90-7dca-4e8c-9ebe-5768af0bfa74",
+      "name": "Slium",
+      "generation": "2期生",
+      "role": "CAST",
+      "xUrl": "https://x.com/Slium_",
+      "favorite": "スイーツ",
+      "message": "おすすめの甘いもの教えてください"
+    },
+    {
+      "id": "45702dd9-cb78-4a5d-85a1-21e71c0ca0a8",
+      "name": "J1R0K3N",
+      "generation": "2期生",
+      "role": "STAFF",
+      "xUrl": "https://x.com/JIROKEN_VRC",
+      "favorite": "作曲、ホラー、ゲーム全般",
+      "message": "素敵な時間に寄り添える接客を心がけて、また来たいと思って頂けるように尽力いたします！どうぞよろしくお願い致します。"
+    },
+    {
+      "id": "f172e0a1-1035-47cd-99c9-67dae115119f",
+      "name": "ビタミンC不足",
+      "generation": "2期生",
+      "role": "CAST",
+      "xUrl": "https://x.com/vi_tamin__?s=11&t=1c5o30qIFtdkOuXvY-vmyg",
+      "favorite": "いも料理‼️",
+      "message": "お手柔らかにお願いします❣️"
+    },
+    {
+      "id": "d9021175-d4e7-4d7d-a45a-3b9e1a63d64b",
+      "name": "辻_tsuji",
+      "generation": "2期生",
+      "role": "CAST",
+      "xUrl": "https://x.com/tsuji0moch1",
+      "favorite": "FF14、占い",
+      "message": "癒しのひとときをあなたに。"
+    },
+    {
+      "id": "531cfbd5-19aa-4a80-94a7-c7a7d5acae81",
+      "name": "眠猫なつね",
+      "generation": "2期生",
+      "role": "CAST",
+      "xUrl": "https://x.com/natune_429?s=11",
+      "favorite": "猫・改変・写真撮影・雑談・ゲーム",
+      "message": "全てが初めてなので至らぬ部分もあるかと思いますが精一杯頑張りますので、暖かく見守って下さい🐈‍⬛🐾"
+    },
+    {
+      "id": "b7087db2-8613-4164-8509-497c121c8915",
+      "name": "雪空すばる",
+      "generation": "2期生",
+      "role": "CAST",
+      "xUrl": "https://x.com/YukisoraSubaru",
+      "favorite": "イベントキャスト、かわいい女の子、かっこいい男の子、改変",
+      "message": "かわいい海咲がおもてなし♪しちゃいます♡"
+    },
+    {
+      "id": "b84966a9-3ea5-43e7-962b-22a6a60e4954",
+      "name": "りゅー16",
+      "generation": "2期生",
+      "role": "CAST",
+      "xUrl": "https://x.com/Ryu_VRCx",
+      "favorite": "音楽、写真撮影、アニメ、ゲーム",
+      "message": "初キャストですが、楽しんでいってもらえるよう頑張ります！よろしくお願いします！"
+    },
+    {
+      "id": "2ee2bd51-62b5-4a69-bd32-abf0b514541f",
+      "name": "vimヲ",
+      "generation": "2期生",
+      "role": "STAFF",
+      "xUrl": "https://x.com/vim_ara",
+      "favorite": "裁縫、モデリング、サーモン",
+      "message": "この度スタッフとしてお世話になることになりました。精一杯務めさせていただきますのでよろしくお願いします。"
+    },
+    {
+      "id": "5d834c97-43c5-43f0-8ca3-b40964642224",
+      "name": "あるふぉんす",
+      "generation": "2期生",
+      "role": "STAFF",
+      "xUrl": "https://x.com/sohju2011",
+      "favorite": "改変、外食",
+      "message": "ふつつかもので全てが初めてですが、よろしくお願いいたします。"
+    },
+    {
+      "id": "c51981c1-e877-47f8-8730-69464527844f",
+      "name": "東雲つばき",
+      "generation": "2期生",
+      "role": "STAFF",
+      "xUrl": "https://x.com/tsubaki_08na?s=11&t=qQu2e0vzEVafCA_zFMAaeA",
+      "favorite": "海咲・お菓子・車",
+      "message": "お客様に最高の時間と空間を提供できるよう全力でサポートさせて頂きます。"
+    },
+    {
+      "id": "b717e5f5-e01b-4e43-962a-a95fe5b9aa1d",
+      "name": "ひぃらぎ",
+      "generation": "2期生",
+      "role": "STAFF",
+      "xUrl": "https://x.com/h1i_ra9i?s=11&t=bPsxj1pdzxKxFK8x0vLLFQ",
+      "favorite": "音楽、ゲーム",
+      "message": "イベントのスタッフは初めてですが、お役に立てるように尽力いたします！"
+    },
+    {
+      "id": "4770c201-ff09-42f6-b58a-f4e86b2ddbd7",
+      "name": "ゆきてゃ",
+      "generation": "2期生",
+      "role": "STAFF",
+      "xUrl": "https://x.com/stupid_0809",
+      "favorite": "音楽、ゲーム、アニメ漫画、改変",
+      "message": "初めてスタッフやるのでご迷惑おかけすると思いますがよろしくお願いします！"
+    },
+    {
+      "id": "9db1ae57-a10c-45cc-848b-07c23b7d5cc7",
+      "name": "流歌",
+      "generation": "2期生",
+      "role": "STAFF",
+      "xUrl": "https://x.com/ruka_secret_vrc",
+      "favorite": "楽しいこと、美味しいもの",
+      "message": "この度スタッフとして皆様の力に少しでもなれればと思います。\nよろしくお願いいたします🙏"
+    },
+    {
+      "id": "1e2bb07f-ef01-4e45-8484-2463073eeb23",
+      "name": "mina",
+      "generation": "2期生",
+      "role": "STAFF",
+      "xUrl": "https://x.com/037_vrc",
+      "favorite": "なで、マダミス、メリバ",
+      "message": "キャストのサポートをさせていただきつつ、お客様に楽しんでいただけるように頑張ります。一人前のスタッフになります！"
+    },
+    {
+      "id": "69071091-a9a1-4d58-9608-8d1c31389848",
+      "name": "えありーー",
+      "generation": "2期生",
+      "role": "STAFF",
+      "xUrl": "https://x.com/airy_______?s=11&t=cabowLx8lcnZKglmEeopuw",
+      "favorite": "改変・料理🍳",
+      "message": "スタッフとして、キャストの方をサポートしつつ、お客様に楽しんでもらえるように、また来たいと思ってもらえるように頑張りたいと思います！"
+    }
+  ],
+  "news": [
+    {
+      "id": "2a24e646-1c60-4630-9b4c-73ef6cec4960",
+      "title": "2期生紹介🐈‍⬛⸝⋆",
+      "date": "2026-09-18",
+      "content": "このたびBarMisakiに所属してくださる2期生のみなさまをご紹介します！\n個人アカウントはこちらからご覧ください💭🤍\n\nCast\n@ ayadora0411\n@ ReruCh1_VRC\n@ Ouka_puchi \n@ papikopapi0115\n@ hatotaro_vrc\n@ Slium_\n@ vi_tamin__\n@ Vrc_ker0\n@ yukito_37\n@ tsuji0moch1\n@ natune_429\n@ YukisoraSubaru\n@ Ryu_VRCx\n\nStaff\n@ KuroTora96VRC\n@ wvS9ISGLRB42844 \n@ JIROKEN_VRC\n@ vim_ara"
+    },
+    {
+      "id": "6eb5d263-5995-4930-8cc0-efa2366e8904",
+      "title": "9月営業｜参加方法のご案内",
+      "date": "2026-09-13",
+      "content": "9月営業｜参加方法のご案内\n\nいつも Bar Misaki を応援いただき、ありがとうございます！🍸🌸\n\n9月の営業では、「事前抽選」を基本とし、お席に空きがある場合には「当日リクイン」でもご参加いただけます。\n\n初めてご来店される方も大歓迎です！\nぜひお気軽に遊びに来てください✨\n\n🌸 9月営業日\n9月18日（金）22:50～24:00\n9月25日（金）22:50～24:00\n\n-----\n\n🎟️ ① 事前抽選から参加する\n\n事前抽選では、以下の3種類のお席をご用意しています。\n\n🍸 バーカウンター席\n🪑 テーブル席\n🚪 個室席\n\n抽選ページからご希望のお席を選択し、必要事項を入力してご応募ください。\n\n🔗 事前抽選はこちら\n\nhttps://minatoto552.github.io/bar-misaki-lottery/?release=e30fde0#/lottery\n\n当選された方は、営業当日の22:40頃からご案内を開始します。\n\n-----\n\n🐈‍⬛ ② 当日リクインから参加する\n\n事前抽選終了後、お席に空きがある場合のみ、当日リクインでのご案内を行います。\n\n営業当日に空席がある場合は、Bar Misaki公式Xにてご案内します。\n\n投稿をご確認いただき、指定されたインスタンスリーダーへフレンド申請をお願いします。\n\nフレンド申請後、Req Inviteからご参加ください。\n\n-----\n\n※ ご注意\n\n空席状況によっては、当日リクインを実施しない場合があります。\n\nまた、混雑状況によっては、ご案内までお待ちいただく場合があります。\n\n🍸 皆さまのご来店をお待ちしております！\n\n事前抽選では、\n\n「バーカウンター席」\n「テーブル席」\n「個室席」\n\nの3種類のお席をご用意しています。\n\nまた、事前抽選終了後にお席の空きがある場合は、当日リクインでのご案内も予定しております。\n\n海咲ちゃんに囲まれながら、キャストとの会話や、Bar Misakiならではの時間をぜひお楽しみください！🌸\n\n皆さまのご来店を、キャスト・スタッフ一同お待ちしております！\n\n#VRC_BarMisaki"
+    }
+  ]
+}
