@@ -57,10 +57,12 @@
 .hl-store-frame img[data-state="prev"] { opacity: 1; visibility: visible; z-index: 1; }
 .hl-store-frame img[data-state="on"] { opacity: 1; visibility: visible; z-index: 2; transition: opacity .9s ease; }
 .hl-store-footer { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 12px; }
-.hl-store .hl-loop { flex: 0 1 auto; min-width: 0; justify-content: flex-end; margin-left: auto; }
-.hl-store .hl-loop-bars { min-width: 0; }
-.hl-store .hl-loop-bars button { min-width: 4px; }
-.hl-store .sx-arrow { flex-shrink: 0; }
+.hl-store-dots { position: absolute; z-index: 3; left: 50%; bottom: 8px; transform: translateX(-50%); max-width: calc(100% - 24px); padding: 0 8px; border-radius: 24px; background: rgba(251, 249, 247, .92); }
+.hl-store-dots .hl-loop-bars { gap: 0; }
+.hl-store-dots .hl-loop-bars button { width: clamp(18px, 5vw, 30px); height: 32px; }
+.hl-store-dots .hl-loop-bars i { width: 6px; height: 6px; border-radius: 50%; background: #cec7c4; }
+.hl-store-dots .hl-loop-bars button[aria-current="true"] i,
+.hl-store-dots .hl-loop-bars button:hover i { height: 6px; background: #666; }
 .hl-store-note { flex: none; margin: 0 !important; font-size: 12px; color: var(--sub); }
 .hl-about .hl-facts { margin-top: 24px; }
 
@@ -147,7 +149,6 @@
   .hl-about-aside .hl-store { position: static; }
   .hl-store-frame { aspect-ratio: 3 / 2; }
   .hl-store-footer { gap: 8px; margin-top: 4px; padding: 0 8px 0 20px; }
-  .hl-store .hl-loop { flex: none; }
   .hl-store-note { flex: 0 1 auto; min-width: 0; }
 
   .hl-cast { padding: 72px 0 64px; }

@@ -5,7 +5,7 @@ import { withBase, withBaseSet } from '@/lib/base-path';
 
 export type StorePhoto = { name: string; alt: string; position?: string; src?: string; small?: string };
 
-// Store photos in one fixed landscape frame: about 5 s each, looping; arrows, indicators, pause and horizontal swipe.
+// Store photos in one fixed landscape frame: about 5 s each, looping; dot navigation and horizontal swipe.
 export function StoreSlider({ photos, note, interval = 5000 }: { photos: StorePhoto[]; note?: string; interval?: number }) {
   const { index, previous, go } = useAutoLoop(photos.length, interval);
   const swipe = useSwipe((step) => go(index + step));
@@ -23,10 +23,12 @@ export function StoreSlider({ photos, note, interval = 5000 }: { photos: StorePh
         style={photo.position ? { objectPosition: photo.position } : undefined}
         draggable={false}
       />)}
+      <div className="hl-store-dots">
+        <LoopControls count={photos.length} index={index} onGo={go} labels={photos.map((photo) => photo.alt)} />
+      </div>
     </div>
     <div className="hl-store-footer">
       {note && <p className="hl-store-note">{note}</p>}
-      <LoopControls count={photos.length} index={index} onGo={go} labels={photos.map((photo) => photo.alt)} />
     </div>
   </div>;
 }
