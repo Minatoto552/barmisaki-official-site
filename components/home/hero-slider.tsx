@@ -23,7 +23,7 @@ export type HeroSlide = {
 // a pause button and horizontal swipes move it by hand.
 export function HeroSlider({ slides, interval = 5000 }: { slides: HeroSlide[]; interval?: number }) {
   const count = slides.length;
-  const { index, previous, paused, go } = useAutoLoop(count, interval);
+  const { index, previous, paused, setPaused, go } = useAutoLoop(count, interval);
   const swipe = useSwipe((step) => go(index + step));
 
   // Fetch the next photo ahead of time so it is ready when it fades in.
@@ -65,7 +65,7 @@ export function HeroSlider({ slides, interval = 5000 }: { slides: HeroSlide[]; i
 
     <div className="hl-hero-panel">
       <p className="hl-hero-name" aria-live={paused ? 'polite' : 'off'}>{active.name && <span key={active.src}>{active.name}</span>}</p>
-      <LoopControls count={count} index={index} onGo={go} labels={slides.map((slide) => slide.name)} />
+      <LoopControls count={count} index={index} paused={paused} onGo={go} onPause={setPaused} labels={slides.map((slide) => slide.name)} what="キャスト" />
     </div>
   </section>;
 }
