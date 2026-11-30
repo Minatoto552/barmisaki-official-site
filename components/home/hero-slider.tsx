@@ -65,7 +65,7 @@ export function HeroSlider({ slides, interval = 5000 }: { slides: HeroSlide[]; i
 
     <div className="hl-hero-panel">
       <p className="hl-hero-name" aria-live={paused ? 'polite' : 'off'}>{active.name && <span key={active.src}>{active.name}</span>}</p>
-      <LoopControls count={count} index={index} onGo={go} labels={slides.map((slide) => slide.name)} what="キャスト" />
+      <LoopControls count={count} index={index} onGo={go} labels={slides.map((slide) => slide.name)} />
     </div>
   </section>;
 }

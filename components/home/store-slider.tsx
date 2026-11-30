@@ -26,7 +26,7 @@ export function StoreSlider({ photos, note, interval = 5000 }: { photos: StorePh
     </div>
     <div className="hl-store-footer">
       {note && <p className="hl-store-note">{note}</p>}
-      <LoopControls count={photos.length} index={index} onGo={go} labels={photos.map((photo) => photo.alt)} what="写真" />
+      <LoopControls count={photos.length} index={index} onGo={go} labels={photos.map((photo) => photo.alt)} />
     </div>
   </div>;
 }
