@@ -5,9 +5,9 @@ import { withBase, withBaseSet } from '@/lib/base-path';
 
 export type StorePhoto = { name: string; alt: string; position?: string; src?: string; small?: string };
 
-// Store photos in one fixed landscape frame: about 5 s each, looping; arrows, indicators, pause and horizontal swipe.
+// Store photos in one fixed landscape frame: about 5 s each, looping; arrows, indicators and horizontal swipe.
 export function StoreSlider({ photos, note, interval = 5000 }: { photos: StorePhoto[]; note?: string; interval?: number }) {
-  const { index, previous, paused, setPaused, go } = useAutoLoop(photos.length, interval);
+  const { index, previous, go } = useAutoLoop(photos.length, interval);
   const swipe = useSwipe((step) => go(index + step));
 
   return <div className="hl-store" aria-roledescription="carousel" aria-label="店内写真">
@@ -26,7 +26,7 @@ export function StoreSlider({ photos, note, interval = 5000 }: { photos: StorePh
     </div>
     <div className="hl-store-footer">
       {note && <p className="hl-store-note">{note}</p>}
-      <LoopControls count={photos.length} index={index} paused={paused} onGo={go} onPause={setPaused} labels={photos.map((photo) => photo.alt)} what="写真" />
+      <LoopControls count={photos.length} index={index} onGo={go} labels={photos.map((photo) => photo.alt)} what="写真" />
     </div>
   </div>;
 }
