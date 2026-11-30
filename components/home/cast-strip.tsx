@@ -4,7 +4,7 @@ import { withBase } from '@/lib/base-path';
 
 export type StripCast = { name: string; list: { pc: string; sp: string } };
 
-// Photo-led horizontal slider: native scrolling with snap, plus arrows that move one photo at a time.
+// Photo-led horizontal slider: native scrolling with snap, plus a button to move back one photo.
 // The photos are the 3:4 list crops (public/cast-list), so every face comes out the same size.
 export function CastStrip({ casts }: { casts: StripCast[] }) {
   const track = useRef<HTMLUListElement>(null);
@@ -33,7 +33,6 @@ export function CastStrip({ casts }: { casts: StripCast[] }) {
     </ul>
     <div className="hl-strip-controls">
       <button type="button" className="sx-arrow" aria-label="前へ" onClick={() => move(-1)}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg></button>
-      <button type="button" className="sx-arrow" aria-label="次へ" onClick={() => move(1)}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg></button>
     </div>
   </div>;
 }
