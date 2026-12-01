@@ -1,7 +1,6 @@
 'use client';
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { useAutoLoop, useSwipe } from './use-auto-loop';
-import { LoopControls } from './loop-controls';
 import { withBase, withBaseSet } from '@/lib/base-path';
 
 // Where the point between the eyes lands in the frame (x, y as fractions) and how far to zoom
@@ -19,12 +18,15 @@ export type HeroSlide = {
 };
 
 // Cast visual: plays on its own (about 5 s per slide) and loops from the last slide to the first.
-// It never reacts to the wheel or to vertical swipes, so the page scrolls as usual; arrows, indicators,
-// a pause button and horizontal swipes move it by hand.
+// It never reacts to the wheel or to vertical swipes, so the page scrolls as usual. A tap / click on the photo
+// shows the next cast member, a horizontal swipe moves either way, and small quiet dots show where you are.
 export function HeroSlider({ slides, interval = 5000, aside }: { slides: HeroSlide[]; interval?: number; aside?: React.ReactNode }) {
   const count = slides.length;
   const { index, previous, paused, go } = useAutoLoop(count, interval);
-  const swipe = useSwipe((step) => go(index + step));
+  // A swipe ends with a click on touch screens; ignore that click so one swipe moves one slide.
+  const swiped = useRef(0);
+  const swipe = useSwipe((step) => { swiped.current = Date.now(); go(index + step); });
+  const next = () => { if (Date.now() - swiped.current > 600) go(index + 1); };
 
   // Fetch the next photo ahead of time so it is ready when it fades in.
   useEffect(() => {
@@ -37,7 +39,15 @@ export function HeroSlider({ slides, interval = 5000, aside }: { slides: HeroSli
   const active = slides[index];
   if (!active) return null;
   return <section className="hl-hero" aria-roledescription="carousel" aria-label="キャスト" style={{ '--tint': active.tint } as React.CSSProperties}>
-    <div className="hl-hero-stage" {...swipe}>
+    <div
+      className="hl-hero-stage"
+      {...swipe}
+      role="button"
+      tabIndex={0}
+      aria-label="次のキャストを表示"
+      onClick={next}
+      onKeyDown={(event) => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); go(index + 1); } }}
+    >
       {slides.map((slide, i) => <figure
         key={slide.src}
         className="hl-hero-slide"
@@ -67,7 +77,9 @@ export function HeroSlider({ slides, interval = 5000, aside }: { slides: HeroSli
       {aside}
       <div className="hl-hero-cast">
       <p className="hl-hero-name" aria-live={paused ? 'polite' : 'off'}>{active.name && <span key={active.src}>{active.name}</span>}</p>
-      <LoopControls count={count} index={index} onGo={go} labels={slides.map((slide) => slide.name)} what="キャスト" />
+      <div className="hl-dots" role="group" aria-label="スライドの選択">
+        {slides.map((slide, i) => <button key={slide.src} type="button" aria-label={slide.name ? `${i + 1}枚目：${slide.name}` : `${i + 1}枚目`} aria-current={i === index} onClick={() => go(i)}><i /></button>)}
+      </div>
       </div>
     </div>
   </section>;
