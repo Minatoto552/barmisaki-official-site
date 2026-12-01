@@ -48,13 +48,12 @@ export const notices = (data.news as unknown as NewsItem[]).map((notice) => ({
   linkLabel: notice.linkLabel ?? '',
 }));
 
-// Photo beside the NEWS list on PC: the one set in the admin, else the newest notice's first image, else none.
+// Photo beside the NEWS list on PC: the one set in the admin, else the site's own portrait (cast cut-out on the
+// pale ground, colour only slightly softened).
 const newsPhoto = (home.settings as { newsImage?: { src: string; position: string } }).newsImage;
 export const newsImage = newsPhoto?.src
   ? { src: newsPhoto.src, position: newsPhoto.position || '50% 30%' }
-  : notices[0]?.images[0]
-    ? { src: notices[0].images[0].src, position: '50% 30%' }
-    : null;
+  : { src: '/home/news-portrait.webp', position: '50% 30%' };
 
 // Business nights (published only); the site picks the current month in Japan time.
 export const schedule = ((home as { schedule?: BusinessDay[] }).schedule ?? []);
