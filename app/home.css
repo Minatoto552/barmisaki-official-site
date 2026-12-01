@@ -3,9 +3,6 @@
    Phone order everywhere: section title → text it needs → its pictures. */
 
 /* Hero: pale panel on the left, the photo filling the right; the photo is placed from the face point */
-.hl > .sx-notice { position: sticky; top: 0; z-index: 21; }
-.hl > .sx-header { top: var(--notice-h); }
-.sx.hl section[id] { scroll-margin-top: calc(var(--head) + var(--notice-h)); }
 .hl-hero {
   position: relative;
   display: grid; grid-template-columns: 36fr 64fr;
