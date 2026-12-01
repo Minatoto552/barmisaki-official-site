@@ -1,26 +1,55 @@
 'use client';
-import { useRef } from 'react';
+import { useRef, type PointerEvent } from 'react';
 import { withBase } from '@/lib/base-path';
 
 export type StripCast = { name: string; list: { pc: string; sp: string } };
 
-// Photo-led horizontal slider: native scrolling with snap, plus arrows that move one photo at a time.
-// The photos are the 3:4 list crops (public/cast-list), so every face comes out the same size.
+// Touch and trackpad scrolling stay native. Mouse dragging only starts after a small movement.
 export function CastStrip({ casts }: { casts: StripCast[] }) {
-  const track = useRef<HTMLUListElement>(null);
-  const move = (step: number) => {
-    const el = track.current;
-    const first = el?.firstElementChild as HTMLElement | null;
-    if (!el || !first) return;
-    const gap = parseFloat(getComputedStyle(el).columnGap || '0');
-    const smooth = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    el.scrollBy({ left: step * (first.offsetWidth + gap), behavior: smooth ? 'smooth' : 'auto' });
-  };
+  const drag = useRef<{ id: number; x: number; scroll: number; moved: boolean } | null>(null);
+  const suppressClick = useRef(false);
+
+  function start(event: PointerEvent<HTMLUListElement>) {
+    suppressClick.current = false;
+    if (event.pointerType !== 'mouse' || event.button !== 0) return;
+    drag.current = { id: event.pointerId, x: event.clientX, scroll: event.currentTarget.scrollLeft, moved: false };
+  }
+
+  function move(event: PointerEvent<HTMLUListElement>) {
+    const active = drag.current;
+    if (!active || active.id !== event.pointerId) return;
+    const offset = event.clientX - active.x;
+    if (!active.moved && Math.abs(offset) < 6) return;
+    const track = event.currentTarget;
+    if (!active.moved) {
+      active.moved = true;
+      track.setPointerCapture(event.pointerId);
+      track.dataset.dragging = 'true';
+    }
+    track.scrollLeft = active.scroll - offset;
+  }
+
+  function finish(event: PointerEvent<HTMLUListElement>) {
+    if (drag.current?.id !== event.pointerId) return;
+    suppressClick.current = drag.current.moved;
+    drag.current = null;
+    delete event.currentTarget.dataset.dragging;
+  }
 
   return <div className="hl-strip">
-    <ul className="hl-strip-track" ref={track}>
+    <ul className="hl-strip-track"
+      onPointerDown={start} onPointerMove={move} onPointerUp={finish}
+      onPointerCancel={finish} onLostPointerCapture={finish}
+      onPointerLeave={(event) => { if (!drag.current?.moved) finish(event); }}
+      onClickCapture={(event) => {
+        if (event.detail && suppressClick.current) {
+          event.preventDefault();
+          suppressClick.current = false;
+        }
+      }}
+    >
       {casts.map((cast) => <li key={cast.name}>
-        <a href={withBase('/cast')}>
+        <a draggable={false} href={withBase('/cast')}>
           <span className="hl-strip-photo">
             <picture>
               <source media="(max-width: 900px)" srcSet={withBase(cast.list.sp)} />
@@ -31,9 +60,5 @@ export function CastStrip({ casts }: { casts: StripCast[] }) {
         </a>
       </li>)}
     </ul>
-    <div className="hl-strip-controls">
-      <button type="button" className="sx-arrow" aria-label="前へ" onClick={() => move(-1)}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg></button>
-      <button type="button" className="sx-arrow" aria-label="次へ" onClick={() => move(1)}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg></button>
-    </div>
   </div>;
 }
