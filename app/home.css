@@ -247,3 +247,10 @@
 .bd-kind { margin: 6px 0 0 !important; font-size: 12px; letter-spacing: .12em; color: var(--ink); }
 .bd-day-kind { margin-left: 10px; font-size: 11px; letter-spacing: .08em; color: var(--sub); }
 .bd-month li.is-next .bd-day-kind { color: var(--red); }
+
+/* The top carousel uses compact dots while keeping the full button hit area. */
+.hl-hero .hl-loop-bars { gap: 0; }
+.hl-hero .hl-loop-bars button { width: clamp(12px, 3.6vw, 20px); }
+.hl-hero .hl-loop-bars i { width: 4px; height: 4px; border-radius: 50%; background: #c4bbb7; }
+.hl-hero .hl-loop-bars button[aria-current="true"] i { width: 5px; height: 5px; background: #786e6d; }
+.hl-hero .hl-loop-bars button:hover i { background: var(--ink); }
