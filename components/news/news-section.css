@@ -2,8 +2,22 @@
 .ns { display: grid; grid-template-columns: 35fr 65fr; align-items: start; gap: clamp(32px, 5vw, 88px); padding: clamp(72px, 8vw, 120px) 5vw clamp(56px, 6vw, 96px); }
 .ns.is-wide { grid-template-columns: minmax(0, 1fr); }
 .ns.is-wide .ns-main { max-width: 1080px; }
-.ns-photo { aspect-ratio: 3 / 4; overflow: hidden; background: var(--greige); }
-.ns-photo img { width: 100%; height: 100%; object-fit: cover; }
+.ns-photo {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  padding: clamp(7px, .8vw, 12px);
+  border: 1px solid #ded3cf;
+  background: #fdfaf8;
+  box-shadow: 0 10px 26px rgba(61, 34, 41, .09);
+}
+.ns-photo::after {
+  content: "";
+  position: absolute;
+  inset: clamp(11px, 1.2vw, 18px);
+  border: 1px solid rgba(255, 250, 247, .65);
+  pointer-events: none;
+}
+.ns-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .ns-main { min-width: 0; padding-top: clamp(0px, 1vw, 12px); }
 .ns-title { display: flex; align-items: baseline; gap: 14px; margin: 0 0 clamp(20px, 2.4vw, 32px); font-weight: 400; }
 .ns-title span { font: 400 clamp(24px, 2.2vw, 30px)/1.2 "Outfit", sans-serif; letter-spacing: .28em; }
