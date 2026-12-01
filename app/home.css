@@ -3,10 +3,13 @@
    Phone order everywhere: section title → text it needs → its pictures. */
 
 /* Hero: pale panel on the left, the photo filling the right; the photo is placed from the face point */
+.hl > .sx-notice { position: sticky; top: 0; z-index: 21; }
+.hl > .sx-header { top: var(--notice-h); }
+.sx.hl section[id] { scroll-margin-top: calc(var(--head) + var(--notice-h)); }
 .hl-hero {
   position: relative;
   display: grid; grid-template-columns: 36fr 64fr;
-  height: calc(100svh - var(--head) - var(--notice-h)); min-height: 560px; max-height: 1100px;
+  height: calc(100svh - var(--head) - var(--notice-h)); min-height: 560px;
   background: var(--tint); transition: background-color .9s ease;
 }
 .hl-hero-stage { position: relative; grid-column: 2; grid-row: 1; overflow: hidden; container-type: size; touch-action: pan-y; user-select: none; }
@@ -52,7 +55,7 @@
 }
 .hl-about-item { grid-column: 8 / 13; }
 .hl-about-aside { grid-column: 1 / 7; grid-row: 1 / span 5; align-self: stretch; }
-.hl-about-aside .hl-store { position: sticky; top: calc(var(--head) + 40px); }
+.hl-about-aside .hl-store { position: sticky; top: calc(var(--head) + var(--notice-h) + 40px); }
 .hl-store-frame { position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: var(--greige); touch-action: pan-y; user-select: none; }
 .hl-store-frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; visibility: hidden; }
 .hl-store-frame img[data-state="prev"] { opacity: 1; visibility: visible; z-index: 1; }
