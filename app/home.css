@@ -142,7 +142,7 @@
   .hl-hero { grid-template-columns: minmax(0, 1fr); }
   .hl-hero-panel { grid-column: 1; grid-row: 2; min-width: 0; flex-direction: row; align-items: center; justify-content: space-between; gap: 8px; padding: 12px 4px 12px 16px; }
   .hl-hero-cast { flex: 1; flex-direction: row; align-items: center; justify-content: space-between; gap: 8px; min-width: 0; }
-  .hl-hero-name { flex: 1; min-width: 0; font-size: 14px; letter-spacing: .1em; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  .sx .hl-hero-name { margin: 0; flex: 1; min-width: 0; font-size: 14px; letter-spacing: .1em; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
   .hl-loop { gap: 0; }
   .hl-loop-bars { gap: 1px; }
   .hl-loop-bars button { width: 12px; }
