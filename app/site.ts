@@ -69,3 +69,5 @@ export function excerpt(text: string, length = 110) {
     .trim();
   return flat.length > length ? `${flat.slice(0, length).trimEnd()}…` : flat;
 }
+
+export const noticeTitles = notices.map(({ id, title, date }) => ({ id, title, date }));

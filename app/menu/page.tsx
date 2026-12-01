@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import '@/components/site/site.css';
 import './menu.css';
+import { noticeTitles } from '../site';
 import { SiteHeader } from '@/components/site/site-header';
 import { SiteFooter } from '@/components/site/site-footer';
 import { ColorTwin } from '@/components/menu/color-twin';
@@ -28,7 +29,7 @@ function Item({ item, note }: { item: MenuItem; note?: string }) {
 // Menu: カラーツイン first (the house custom cocktail, with a preview), then juice, food and the cast's original cocktails.
 export default function Page() {
   return <main className="sx mn">
-    <SiteHeader current="menu" />
+    <SiteHeader notices={noticeTitles} current="menu" />
     <div className="mn-head">
       <h1 className="sx-h1">メニュー</h1>
       <nav aria-label="メニューの種類"><ul>{sections.map((section) => <li key={section.id}><a href={`#${section.id}`}>{section.label}</a></li>)}</ul></nav>

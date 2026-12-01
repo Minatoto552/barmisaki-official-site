@@ -1,12 +1,48 @@
 'use client';
 import { useEffect, useState } from 'react';
+import type { Notice } from '@/app/site';
 import { Users } from 'lucide-react';
 import { links } from '@/app/content-data';
 import { siteMenu } from './menu';
+import { newsDate as date, noticeAnchor } from './linked-text';
 import { withBase } from '@/lib/base-path';
 
-// Header on every page: logo, the menu, and the X / VRChat group links. (No notice band: news lives in the NEWS section.)
-export function SiteHeader({ current }: { current?: 'cast' | 'news' | 'menu' }) {
+type NoticeTitle = Pick<Notice, 'id' | 'title' | 'date'>;
+
+// Top of every page: a thin notice band (real admin news only), then the header with the menu.
+// The band only shows the title; 「詳しく」 opens the full notice on the news page.
+const ROTATE_MS = 6000;
+function NoticeBar({ notices }: { notices: NoticeTitle[] }) {
+  const [index, setIndex] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const count = notices.length;
+
+  useEffect(() => {
+    if (count < 2 || paused) return;
+    const timer = window.setInterval(() => setIndex((i) => (i + 1) % count), ROTATE_MS);
+    return () => window.clearInterval(timer);
+  }, [count, paused]);
+
+  if (!count) return null;
+  const notice = notices[index];
+  const step = (by: number) => setIndex((i) => (i + by + count) % count);
+
+  return <div className="sx-notice" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)} onFocus={() => setPaused(true)} onBlur={() => setPaused(false)}>
+    <div className="sx-notice-bar">
+      {count > 1 && <button type="button" className="sx-notice-step" aria-label="前のお知らせ" onClick={() => step(-1)}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" /></svg></button>}
+      <a className="sx-notice-title" href={withBase(`/news#${noticeAnchor(notice)}`)}>
+        <span key={notice.id} className="sx-notice-text">
+          {notice.date && <time dateTime={notice.date}>{date(notice.date)}</time>}
+          <span>{notice.title}</span>
+        </span>
+        <span className="sx-notice-toggle">詳しく</span>
+      </a>
+      {count > 1 && <button type="button" className="sx-notice-step" aria-label="次のお知らせ" onClick={() => step(1)}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg></button>}
+    </div>
+  </div>;
+}
+
+export function SiteHeader({ notices, current }: { notices: NoticeTitle[]; current?: 'cast' | 'news' | 'menu' }) {
   const [open, setOpen] = useState(false);
   useEffect(() => {
     if (!open) return;
@@ -16,6 +52,7 @@ export function SiteHeader({ current }: { current?: 'cast' | 'news' | 'menu' }) 
   }, [open]);
 
   return <>
+    <NoticeBar notices={notices} />
     <header className="sx-header" data-open={open || undefined}>
       <a className="sx-logo" href={withBase('/')} aria-label="BAR MISAKI ホーム"><span aria-hidden="true" /></a>
       <button type="button" className="sx-burger" aria-expanded={open} aria-controls="sx-menu" aria-label={open ? 'メニューを閉じる' : 'メニューを開く'} onClick={() => setOpen(!open)}><i /><i /></button>
