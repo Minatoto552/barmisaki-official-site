@@ -4,6 +4,8 @@ import data from './generated/site-data.json';
 import home from './generated/home-settings.json';
 import { castPhotos } from './cast/cast-photos';
 import { instanceLeaders } from './cast/instance-leaders';
+import type { NewsItem } from '@/components/news/news-dialog';
+import type { BusinessDay } from '@/components/home/business-days';
 
 export type Member = {
   id: string;
@@ -18,7 +20,7 @@ export type Member = {
   message: string;
 };
 
-export type Notice = { id: string; title: string; date: string; content: string };
+export type { NewsItem as Notice } from '@/components/news/news-dialog';
 
 const slugOf = (card: string) => card.split('/').pop()!.replace(/(-card)?\.(webp|jpg|png)$/, '');
 
@@ -36,12 +38,34 @@ export const members: Member[] = data.casts.map((cast) => {
   };
 });
 
-export const notices: Notice[] = data.news;
-// What the notice band at the top of every page needs (the full text stays on /news).
-export const noticeTitles = notices.map(({ id, title, date }) => ({ id, title, date }));
+// Published notices (drafts and future-dated ones are left out when the data is written), newest first.
+export const notices = (data.news as unknown as NewsItem[]).map((notice) => ({
+  ...notice,
+  publishAt: notice.publishAt ?? `${notice.date}T00:00:00+09:00`,
+  category: notice.category ?? 'お知らせ',
+  images: notice.images ?? [],
+  linkUrl: notice.linkUrl ?? '',
+  linkLabel: notice.linkLabel ?? '',
+}));
+
+// Photo beside the NEWS list on PC: the one set in the admin, else the newest notice's first image, else none.
+const newsPhoto = (home.settings as { newsImage?: { src: string; position: string } }).newsImage;
+export const newsImage = newsPhoto?.src
+  ? { src: newsPhoto.src, position: newsPhoto.position || '50% 30%' }
+  : notices[0]?.images[0]
+    ? { src: notices[0].images[0].src, position: '50% 30%' }
+    : null;
+
+// Business nights (published only); the site picks the current month in Japan time.
+export const schedule = ((home as { schedule?: BusinessDay[] }).schedule ?? []);
 
 // A short, single-paragraph cut of a notice for the home page; the full text is on /news.
 export function excerpt(text: string, length = 110) {
-  const flat = text.replace(/https?:\/\/\S+/g, '').replace(/\s+/g, ' ').trim();
+  const flat = text
+    .replace(/https?:\/\/\S+/g, '')
+    .replace(/^\s*-{3,}\s*$/gm, '') // rules
+    .replace(/^\s*(?:##+|■|[・•]|-\s)\s*/gm, '') // heading / bullet marks
+    .replace(/\s+/g, ' ')
+    .trim();
   return flat.length > length ? `${flat.slice(0, length).trimEnd()}…` : flat;
 }

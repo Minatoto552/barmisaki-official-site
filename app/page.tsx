@@ -7,8 +7,9 @@ import { HeroSlider, type HeroSlide } from '@/components/home/hero-slider';
 import { CastStrip, type StripCast } from '@/components/home/cast-strip';
 import { StoreSlider, type StorePhoto } from '@/components/home/store-slider';
 import { houseRules, joinNote, joinOpen, joinSteps, links, recruitment, siteFacts } from './content-data';
-import { excerpt as cutNotice, members, noticeTitles, notices } from './site';
+import { excerpt as cutNotice, members, notices, schedule } from './site';
 import { newsDate, noticeAnchor } from '@/components/site/linked-text';
+import { BusinessDays } from '@/components/home/business-days';
 import { colorTwin, foods } from './menu-data';
 import { withBase } from '@/lib/base-path';
 
@@ -32,8 +33,10 @@ function More({ href, children, external }: { href: string; children: React.Reac
 
 export default function Home() {
   return <main className="sx hl">
-    <SiteHeader notices={noticeTitles} />
-    <HeroSlider slides={slides} interval={settings.heroInterval} />
+    <SiteHeader />
+    {/* Business nights sit in the visual's left panel on PC and directly under it on phones. */}
+    <HeroSlider slides={slides} interval={settings.heroInterval} aside={<BusinessDays schedule={schedule} variant="hero" />} />
+    <div className="hl-days-strip"><BusinessDays schedule={schedule} variant="strip" /></div>
 
     {/* Store: one section from the description to the house rules. On PC the photo slider stays in view on the left
         while the text on the right scrolls; on phones it sits after the description. */}

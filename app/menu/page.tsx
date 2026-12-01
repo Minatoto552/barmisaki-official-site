@@ -5,7 +5,6 @@ import { SiteHeader } from '@/components/site/site-header';
 import { SiteFooter } from '@/components/site/site-footer';
 import { ColorTwin } from '@/components/menu/color-twin';
 import { colorTwin, foods, juices, type MenuItem } from '../menu-data';
-import { noticeTitles } from '../site';
 import { withBase } from '@/lib/base-path';
 
 export const metadata: Metadata = { title: 'メニュー | BarMisaki', description: 'BarMisakiのドリンク・フードメニューです。' };
@@ -29,7 +28,7 @@ function Item({ item, note }: { item: MenuItem; note?: string }) {
 // Menu: カラーツイン first (the house custom cocktail, with a preview), then juice, food and the cast's original cocktails.
 export default function Page() {
   return <main className="sx mn">
-    <SiteHeader notices={noticeTitles} current="menu" />
+    <SiteHeader current="menu" />
     <div className="mn-head">
       <h1 className="sx-h1">メニュー</h1>
       <nav aria-label="メニューの種類"><ul>{sections.map((section) => <li key={section.id}><a href={`#${section.id}`}>{section.label}</a></li>)}</ul></nav>

@@ -21,7 +21,7 @@ export type HeroSlide = {
 // Cast visual: plays on its own (about 5 s per slide) and loops from the last slide to the first.
 // It never reacts to the wheel or to vertical swipes, so the page scrolls as usual; arrows, indicators,
 // a pause button and horizontal swipes move it by hand.
-export function HeroSlider({ slides, interval = 5000 }: { slides: HeroSlide[]; interval?: number }) {
+export function HeroSlider({ slides, interval = 5000, aside }: { slides: HeroSlide[]; interval?: number; aside?: React.ReactNode }) {
   const count = slides.length;
   const { index, previous, paused, go } = useAutoLoop(count, interval);
   const swipe = useSwipe((step) => go(index + step));
@@ -64,8 +64,11 @@ export function HeroSlider({ slides, interval = 5000 }: { slides: HeroSlide[]; i
     </div>
 
     <div className="hl-hero-panel">
+      {aside}
+      <div className="hl-hero-cast">
       <p className="hl-hero-name" aria-live={paused ? 'polite' : 'off'}>{active.name && <span key={active.src}>{active.name}</span>}</p>
       <LoopControls count={count} index={index} onGo={go} labels={slides.map((slide) => slide.name)} what="キャスト" />
+      </div>
     </div>
   </section>;
 }

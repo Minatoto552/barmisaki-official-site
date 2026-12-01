@@ -27,7 +27,8 @@
   left: clamp(calc(100cqw - var(--w)), calc(100cqw * var(--pc-x) - var(--fx) * var(--w)), 0px);
   top: clamp(calc(100cqh - var(--h)), calc(100cqh * var(--pc-y) - var(--fy) * var(--h)), 0px);
 }
-.hl-hero-panel { grid-column: 1; grid-row: 1; display: flex; flex-direction: column; justify-content: space-between; padding: 44vh var(--gutter) clamp(36px, 7vh, 72px); }
+.hl-hero-panel { grid-column: 1; grid-row: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 32px; min-width: 0; padding: clamp(40px, 9vh, 96px) var(--gutter) clamp(36px, 7vh, 72px); }
+.hl-hero-cast { display: flex; flex-direction: column; gap: 28px; }
 .hl-hero-name { min-height: 1.4em; margin: 0; font: 500 clamp(16px, 1.25vw, 19px)/1.4 "Shippori Mincho", "Yu Mincho", serif; letter-spacing: .2em; }
 .hl-hero-name span { display: inline-block; animation: hl-in .7s cubic-bezier(.22, 1, .36, 1) both; }
 
@@ -133,6 +134,7 @@
   }
   .hl-hero { grid-template-columns: minmax(0, 1fr); }
   .hl-hero-panel { grid-column: 1; grid-row: 2; min-width: 0; flex-direction: row; align-items: center; justify-content: space-between; gap: 8px; padding: 12px 4px 12px 16px; }
+  .hl-hero-cast { flex: 1; flex-direction: row; align-items: center; justify-content: space-between; gap: 8px; min-width: 0; }
   .hl-hero-name { flex: 1; min-width: 0; font-size: 14px; letter-spacing: .1em; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
   .hl-loop { gap: 0; }
   .hl-loop-bars { gap: 1px; }
@@ -167,29 +169,6 @@
   .hl-hero-name span { animation: none; }
 }
 
-/* News: the latest notices, each cut short with a link to the full text on /news */
-.hl-news { max-width: 1080px; margin: 0 auto; padding: clamp(88px, 10vw, 150px) var(--gutter) clamp(40px, 5vw, 80px); box-sizing: content-box; }
-.hl-news-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; }
-.hl-news-head .sx-more { margin-top: 0; }
-.hl-news-list { margin: 0; padding: 0; list-style: none; border-bottom: 1px solid var(--line); }
-.hl-news-list a { display: grid; grid-template-columns: 7.5em 1fr auto; grid-template-areas: "date title more" "date text more"; gap: 4px 28px; align-items: baseline; padding: 24px 0; border-top: 1px solid var(--line); }
-.hl-news-list time { grid-area: date; font: 400 13px/1.9 "Outfit", sans-serif; color: var(--sub); }
-.hl-news-list b { grid-area: title; font: 500 16px/1.7 "Shippori Mincho", "Yu Mincho", serif; letter-spacing: .06em; }
-.hl-news-list span { grid-area: text; font-size: 13px; line-height: 1.9; color: var(--sub); }
-.hl-news-list i { grid-area: more; align-self: center; font-style: normal; font-size: 12px; letter-spacing: .12em; border-bottom: 1px solid currentColor; white-space: nowrap; }
-.hl-news-list a:hover b, .hl-news-list a:hover i { color: var(--red); }
-
-@media (max-width: 900px) {
-  .hl-news { padding: 72px 20px 24px; }
-  .hl-news-list a { grid-template-columns: 1fr; grid-template-areas: "date" "title" "text" "more"; gap: 2px; padding: 20px 0; }
-  .hl-news-list i { justify-self: start; margin-top: 8px; }
-}
-
-/* Two ways of joining (request-invite / JOIN) */
-.hl-h4 { margin: 28px 0 4px; font: 500 15px/1.6 "Shippori Mincho", "Yu Mincho", serif; letter-spacing: .1em; }
-.hl-join-late { margin: 12px 0 0 !important; font-size: 14px; }
-.hl-join-body { padding: 14px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); font-size: 14px; }
-
 /* Menu (text only): カラーツイン and the juice list, linking to /menu */
 .hl-menu { max-width: 1080px; margin: 0 auto; padding: clamp(72px, 8vw, 120px) var(--gutter) clamp(24px, 3vw, 48px); box-sizing: content-box; }
 .hl-menu-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; }
@@ -208,3 +187,63 @@
   .hl-menu { padding: 64px 20px 16px; }
   .hl-menu-body { grid-template-columns: 1fr; gap: 32px; }
 }
+
+/* Business nights: in the left panel of the visual on PC, directly under the visual on phones.
+   Fixed in place, independent of the slides; thin rules and space rather than boxes. */
+.bd { display: grid; gap: 18px; max-width: 340px; }
+.bd.is-pending { min-height: 200px; }
+.bd-label { margin: 0 !important; font-size: 11px; letter-spacing: .14em; white-space: nowrap; color: var(--sub); }
+.bd-label span { margin-right: 10px; font: 500 11px/1 "Outfit", sans-serif; letter-spacing: .24em; color: var(--ink); }
+.bd-date { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 6px; margin: 6px 0 0 !important; }
+.bd-date b { font: 500 clamp(30px, 2.8vw, 40px)/1.15 "Shippori Mincho", "Yu Mincho", serif; letter-spacing: .04em; }
+.bd-date span { font-size: 13px; color: var(--sub); }
+.bd-date em { margin-left: 8px; padding-bottom: 1px; border-bottom: 1px solid var(--red); font-style: normal; font-size: 11px; letter-spacing: .14em; color: var(--red); }
+.bd-date.is-tbd b { font-size: clamp(22px, 2vw, 28px); color: var(--sub); }
+.bd-time { margin: 4px 0 0 !important; font: 400 14px/1.6 "Outfit", sans-serif; letter-spacing: .06em; }
+.bd-note { margin: 2px 0 0 !important; font-size: 12px; color: var(--sub); }
+.bd-month { padding-top: 14px; border-top: 1px solid rgba(44, 38, 40, .14); }
+.bd-month ul { margin: 6px 0 0; padding: 0; list-style: none; }
+.bd-month li { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 6px 0; border-bottom: 1px solid rgba(44, 38, 40, .08); font-size: 13px; }
+.bd-day small { font-size: 11px; color: var(--sub); }
+.bd-hours { font: 400 12px "Outfit", sans-serif; letter-spacing: .04em; color: var(--sub); }
+.bd-month li.is-next { color: var(--red); }
+.bd-month li.is-next .bd-hours, .bd-month li.is-next small { color: var(--red); }
+.bd-month li.is-done { color: var(--sub); }
+.bd-tbd { margin: 6px 0 0 !important; font-size: 13px; color: var(--sub); }
+.hl-days-strip { display: none; }
+
+@media (max-width: 900px) {
+  .bd.is-hero { display: none; }
+  .hl-days-strip { display: block; padding: 22px 20px 6px; }
+  .bd.is-strip { gap: 14px; max-width: none; }
+  .bd.is-strip.is-pending { min-height: 150px; }
+  .bd.is-strip .bd-next { display: grid; grid-template-columns: auto 1fr; align-items: baseline; column-gap: 16px; }
+  .bd.is-strip .bd-next .bd-label { grid-column: 1 / -1; }
+  .bd.is-strip .bd-date b { font-size: 30px; }
+  .bd.is-strip .bd-time { margin: 0 !important; }
+  .bd.is-strip .bd-note { grid-column: 1 / -1; }
+  .bd.is-strip .bd-month { padding-top: 12px; }
+}
+
+/* News: the latest notices, each cut short with a link to the full text on /news */
+.hl-news { max-width: 1080px; margin: 0 auto; padding: clamp(88px, 10vw, 150px) var(--gutter) clamp(40px, 5vw, 80px); box-sizing: content-box; }
+.hl-news-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; }
+.hl-news-head .sx-more { margin-top: 0; }
+.hl-news-list { margin: 0; padding: 0; list-style: none; border-bottom: 1px solid var(--line); }
+.hl-news-list a { display: grid; grid-template-columns: 7.5em 1fr auto; grid-template-areas: "date title more" "date text more"; gap: 4px 28px; align-items: baseline; padding: 24px 0; border-top: 1px solid var(--line); }
+.hl-news-list time { grid-area: date; font: 400 13px/1.9 "Outfit", sans-serif; color: var(--sub); }
+.hl-news-list b { grid-area: title; font: 500 16px/1.7 "Shippori Mincho", "Yu Mincho", serif; letter-spacing: .06em; }
+.hl-news-list span { grid-area: text; font-size: 13px; line-height: 1.9; color: var(--sub); }
+.hl-news-list i { grid-area: more; align-self: center; font-style: normal; font-size: 12px; letter-spacing: .12em; border-bottom: 1px solid currentColor; white-space: nowrap; }
+.hl-news-list a:hover b, .hl-news-list a:hover i { color: var(--red); }
+
+@media (max-width: 900px) {
+  .hl-news { padding: 72px 20px 24px; }
+  .hl-news-list a { grid-template-columns: 1fr; grid-template-areas: "date" "title" "text" "more"; gap: 2px; padding: 20px 0; }
+  .hl-news-list i { justify-self: start; margin-top: 8px; }
+}
+
+/* Store and format of a night (e.g. 1号店・抽選制): quiet text next to the date */
+.bd-kind { margin: 6px 0 0 !important; font-size: 12px; letter-spacing: .12em; color: var(--ink); }
+.bd-day-kind { margin-left: 10px; font-size: 11px; letter-spacing: .08em; color: var(--sub); }
+.bd-month li.is-next .bd-day-kind { color: var(--red); }

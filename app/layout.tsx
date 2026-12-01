@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
 import './globals.css';
 import { withBase } from '@/lib/base-path';
+import { NewsAuto } from '@/components/news/news-auto';
+import { notices } from './site';
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL
   ?? 'https://barmisaki-official-site.vercel.app';
@@ -31,6 +33,6 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
       <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Shippori+Mincho:wght@500;600&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" />
     </head>
-    <body>{children}</body>
+    <body>{children}<NewsAuto notices={notices} /></body>
   </html>;
 }

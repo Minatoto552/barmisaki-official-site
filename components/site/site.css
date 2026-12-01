@@ -110,3 +110,41 @@ body > main.sx { margin-inline: 0; }
 @media (prefers-reduced-motion: reduce) {
   .sx-menu, .sx-burger i, .sx-notice-text { transition: none; animation: none; }
 }
+
+/* Notice reader (opened on a visit or from the NEWS list): light backdrop, off-white panel, its own scroll */
+.nd-backdrop { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; padding: 24px; background: rgba(36, 30, 32, .42); animation: sx-fade-only .25s ease both; }
+.nd { position: relative; display: flex; flex-direction: column; width: min(760px, 100%); max-height: calc(100svh - 48px); background: #fbf9f7; color: #2c2628; box-shadow: 0 16px 48px rgba(30, 24, 26, .16); outline: none; font: 400 15px/1.95 "Zen Kaku Gothic New", "Yu Gothic", sans-serif; letter-spacing: .04em; }
+.nd-close { position: absolute; top: 10px; right: 10px; z-index: 2; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: rgba(251, 249, 247, .94); color: #2c2628; cursor: pointer; }
+.nd-close svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.4; }
+.nd-close:hover { background: #efe8e4; }
+.nd-close:focus-visible, .nd a:focus-visible { outline: 1px solid #2c2628; outline-offset: 3px; }
+.nd-scroll { overflow-y: auto; overscroll-behavior: contain; padding: 44px clamp(24px, 5vw, 56px) 44px; }
+.nd-eyebrow { margin: 0 !important; font-size: 12px; letter-spacing: .14em; color: #6e6567; }
+.nd-eyebrow span { font: 500 12px "Outfit", sans-serif; letter-spacing: .24em; color: #2c2628; }
+.nd-eyebrow span::after { content: "/"; margin: 0 10px; color: #b9b0ac; }
+.nd-meta { display: flex; align-items: center; gap: 14px; margin: 20px 0 0 !important; font-size: 12px; color: #6e6567; }
+.nd-meta time { font: 400 13px "Outfit", sans-serif; letter-spacing: .06em; }
+.nd-meta span { padding-left: 14px; border-left: 1px solid #ddd4d0; }
+.nd-title { margin: 8px 0 24px; padding-bottom: 20px; border-bottom: 1px solid #e4dfdb; font: 500 clamp(19px, 2vw, 23px)/1.6 "Shippori Mincho", "Yu Mincho", serif; letter-spacing: .06em; overflow-wrap: anywhere; }
+.nd-images { display: grid; gap: 12px; margin-bottom: 26px; }
+.nd-images img { display: block; max-width: 100%; max-height: 72vh; width: auto; height: auto; margin: 0 auto; }
+.nd-link { margin: 28px 0 0 !important; }
+.nd-link a { display: inline-flex; align-items: center; gap: 12px; padding: 12px 22px; border: 1px solid #2c2628; color: #2c2628; font-size: 13px; letter-spacing: .12em; text-decoration: none; transition: background .2s, color .2s; }
+.nd-link a svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.2; }
+.nd-link a:hover { background: #2c2628; color: #fff; }
+.nb { font-size: 14px; line-height: 2; overflow-wrap: anywhere; }
+.nb p { margin: 0 0 1.1em; }
+.nb h3 { margin: 1.8em 0 .5em; font: 500 16px/1.7 "Shippori Mincho", "Yu Mincho", serif; letter-spacing: .08em; }
+.nb ul { margin: 0 0 1.1em; padding-left: 1.3em; }
+.nb li { margin: .1em 0; }
+.nb hr { margin: 1.8em 0; border: 0; border-top: 1px solid #e4dfdb; }
+.nb a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.nb > :last-child { margin-bottom: 0; }
+@keyframes sx-fade-only { from { opacity: 0; } }
+
+@media (max-width: 900px) {
+  .nd-backdrop { padding: 16px; }
+  .nd { max-height: calc(100svh - 32px); }
+  .nd-scroll { padding: 44px 20px 32px; }
+}
+@media (prefers-reduced-motion: reduce) { .nd-backdrop { animation: none; } }
