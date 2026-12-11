@@ -1,3 +1,4 @@
-:HL["/barmisaki-official-site/_next/static/css/f0512fbaa8951881.css","style"]
+:HL["/barmisaki-official-site/_next/static/css/52a6cfbd9dc216af.css","style"]
+:HL["/barmisaki-official-site/_next/static/css/cfe2a70ba8d0b7dd.css","style"]
 :HL["https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Shippori+Mincho:wght@500;600&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap","style"]
-0:{"tree":{"name":"","param":null,"prefetchHints":4176,"slots":{"children":{"name":"group","param":null,"prefetchHints":4192,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":4256,"slots":null}}}}},"staleTime":300,"buildId":"kCq9LKbNwhsCfxPFd3Ndu"}
+0:{"tree":{"name":"","param":null,"prefetchHints":4112,"slots":{"children":{"name":"group","param":null,"prefetchHints":4160,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":4256,"slots":null}}}}},"staleTime":300,"buildId":"heA1AvWc7t0jj5BuqXnTW"}

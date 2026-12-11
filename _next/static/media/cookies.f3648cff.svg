@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 120">
+  <!-- gingerbread person -->
+  <g transform="translate(56 60) rotate(-10)">
+    <path d="M0 -44 C10 -44 15 -37 15 -30 C15 -25 13 -22 10 -20 C18 -20 32 -22 34 -14 C36 -6 26 -4 16 -6 L18 22 L28 40 C31 46 25 50 20 46 L0 20 L-20 46 C-25 50 -31 46 -28 40 L-18 22 L-16 -6 C-26 -4 -36 -6 -34 -14 C-32 -22 -18 -20 -10 -20 C-13 -22 -15 -25 -15 -30 C-15 -37 -10 -44 0 -44 Z" fill="#c98a4b"/>
+    <g fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round">
+      <path d="M-27 -16 q3 4 6 0 M21 -16 q3 4 6 0"/><path d="M-22 38 q3 3 6 1 M16 39 q3 2 6 -1"/>
+      <path d="M-5 -24 Q0 -20 5 -24"/>
+    </g>
+    <circle cx="-5" cy="-33" r="2.2" fill="#3a2418"/><circle cx="5" cy="-33" r="2.2" fill="#3a2418"/>
+    <g fill="#e2363f"><circle cx="0" cy="-6" r="3"/><circle cx="0" cy="6" r="3"/></g>
+    <circle cx="-9" cy="-27" r="2.6" fill="#ff9fb3" opacity=".7"/><circle cx="9" cy="-27" r="2.6" fill="#ff9fb3" opacity=".7"/>
+    <path d="M-10 -14 h20" stroke="#3f8a5e" stroke-width="4" stroke-linecap="round"/>
+  </g>
+  <!-- star cookie -->
+  <g transform="translate(130 70) rotate(12)">
+    <path d="M0 -34 L9 -12 L33 -11 L14 4 L21 28 L0 14 L-21 28 L-14 4 L-33 -11 L-9 -12 Z" fill="#d79a58" stroke="#b87538" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M0 -22 L6 -8 L20 -7 L9 2 L13 17 L0 9 L-13 17 L-9 2 L-20 -7 L-6 -8 Z" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/>
+    <g fill="#f58db0"><circle cx="0" cy="-3" r="2.4"/></g>
+  </g>
+  <!-- heart cookie -->
+  <g transform="translate(186 74) rotate(-8)">
+    <path d="M0 22 C-26 6 -26 -16 -12 -18 C-6 -19 -2 -15 0 -11 C2 -15 6 -19 12 -18 C26 -16 26 6 0 22 Z" fill="#f7a3bf" stroke="#d97a98" stroke-width="2"/>
+    <path d="M-12 -9 C-8 -12 -4 -9 -3 -6" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+    <g fill="#e2363f"><circle cx="6" cy="2" r="1.6"/><circle cx="-6" cy="6" r="1.6"/><circle cx="2" cy="10" r="1.6"/></g>
+  </g>
+  <g fill="#ffd04a"><path d="M100 18 l1.6 3.6 3.6 1.6 -3.6 1.6 -1.6 3.6 -1.6 -3.6 -3.6 -1.6 3.6 -1.6z"/><path d="M206 30 l1.2 2.6 2.6 1.2 -2.6 1.2 -1.2 2.6 -1.2 -2.6 -2.6 -1.2 2.6 -1.2z"/></g>
+</svg>

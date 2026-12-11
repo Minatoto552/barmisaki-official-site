@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <radialGradient id="s" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#fff6c8"/><stop offset=".55" stop-color="#ffd04a"/><stop offset="1" stop-color="#e0a21f"/></radialGradient>
+  </defs>
+  <path d="M32 5 L40 22.5 L59 24.6 L44.8 37.4 L48.8 56 L32 46.4 L15.2 56 L19.2 37.4 L5 24.6 L24 22.5 Z" fill="url(#s)" stroke="#e0a21f" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M25 26 L29 19" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".85"/>
+  <g fill="#ffd04a"><path d="M55 6 l1.6 3.6 3.6 1.6 -3.6 1.6 -1.6 3.6 -1.6 -3.6 -3.6 -1.6 3.6 -1.6z"/><path d="M8 48 l1.2 2.6 2.6 1.2 -2.6 1.2 -1.2 2.6 -1.2 -2.6 -2.6 -1.2 2.6 -1.2z"/></g>
+</svg>
