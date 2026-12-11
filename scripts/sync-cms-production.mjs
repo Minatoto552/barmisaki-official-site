@@ -4,7 +4,7 @@ const response = await fetch(`${endpoint}?t=${Date.now()}`, {signal:AbortSignal.
 if (!response.ok) throw Error(`CMS: HTTP ${response.status}. Existing production is unchanged.`);
 const {siteData, homeSettings, version} = await response.json();
 if (!siteData?.casts?.length || !Array.isArray(siteData.news) || !homeSettings?.settings || !homeSettings.heroSlides?.length || !homeSettings.storeSlides?.length || !Number.isFinite(version?.revision)) throw Error('Invalid CMS publication');
-const blocked = /kurage|ninaniumu|_saint_daphne|daphne|ダフネ|ニーナ|965d69cf|4047536b/i;
+const blocked = /kurage|_saint_daphne|daphne|ダフネ|4047536b/i;
 if (blocked.test(JSON.stringify(siteData))) throw Error('Excluded members found in CMS publication');
 await mkdir('app/generated',{recursive:true});
 await writeFile('app/generated/site-data.json',JSON.stringify(siteData,null,2)+'\n');
