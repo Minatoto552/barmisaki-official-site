@@ -1,0 +1,111 @@
+/* Christmas layer, switched on by SEASON in lib/season.ts (html[data-season="christmas"]).
+   Illustrated and festive: a garland under the header, a decorated tree and ornaments in the hero panel,
+   an illustration beside each section title, presents / cookies / a snowman in the section corners,
+   a snowy row of little trees over the footer, and falling snow. No text is added and no cast photo is covered. */
+html[data-season="christmas"] .sx {
+  --pine: #2f6e4b; --pine-deep: #1f4a36; --gold: #e0a21f; --berry: #e2363f; --sage: #e8eee8;
+}
+
+/* Falling snow and sparkles (components/season/snowfall.tsx): under the header, never takes clicks */
+.xm-snow { position: fixed; inset: 0; z-index: 19; width: 100vw; height: 100vh; pointer-events: none; }
+
+/* Notice band: deep pine with a thin candy-cane stripe along its lower edge */
+html[data-season="christmas"] .sx-notice { background: var(--pine-deep); color: #fff7ea; box-shadow: inset 0 -3px 0 0 transparent; }
+html[data-season="christmas"] .sx-notice::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px;
+  background: repeating-linear-gradient(-45deg, var(--berry) 0 6px, #fff 6px 12px);
+}
+html[data-season="christmas"] .sx-notice time { color: #ffd77a; }
+html[data-season="christmas"] .sx-notice-toggle, html[data-season="christmas"] .sx-notice-step { color: #d8e8dd; }
+html[data-season="christmas"] .sx-notice-step:hover, html[data-season="christmas"] .sx-notice-title:hover .sx-notice-toggle { color: #fff; }
+
+/* Header: a full garland with bows, baubles and little lights hangs from its lower edge */
+html[data-season="christmas"] .sx-header::after {
+  content: ""; position: absolute; left: 0; right: 0; top: calc(100% - 12px); z-index: 0; height: 54px;
+  background: url("../../public/season/garland.svg") left top / 204px 54px repeat-x;
+  filter: drop-shadow(0 3px 4px rgba(31, 74, 54, .18)); pointer-events: none;
+  animation: xm-twinkle 2.4s ease-in-out infinite alternate;
+}
+html[data-season="christmas"] .sx-header > :not(.sx-menu) { position: relative; z-index: 1; }
+html[data-season="christmas"] .sx-menu { z-index: 2; }
+html[data-season="christmas"] .sx-menu a::after { background: var(--berry); }
+@keyframes xm-twinkle { from { filter: drop-shadow(0 3px 4px rgba(31, 74, 54, .18)) brightness(1); } to { filter: drop-shadow(0 3px 4px rgba(31, 74, 54, .18)) brightness(1.08) saturate(1.15); } }
+
+/* Section titles: a small illustration that bobs gently (star by default, one per home section) */
+html[data-season="christmas"] .sx-h2::before, html[data-season="christmas"] .cd-status h2::before {
+  content: ""; display: inline-block; width: 1.9em; height: 1.9em; margin: -.4em .45em -.4em 0; vertical-align: middle;
+  background: url("../../public/season/star.svg") center / contain no-repeat;
+  animation: xm-bob 3.2s ease-in-out infinite;
+}
+html[data-season="christmas"] #hl-about-title::before { background-image: url("../../public/season/wreath.svg"); }
+html[data-season="christmas"] #hl-cast-title::before { background-image: url("../../public/season/gift.svg"); }
+html[data-season="christmas"] #hl-news-title::before { background-image: url("../../public/season/bell.svg"); transform-origin: 50% 10%; animation-name: xm-ring; }
+html[data-season="christmas"] #hl-menu-title::before { background-image: url("../../public/season/candy.svg"); }
+@keyframes xm-bob { 0%, 100% { transform: translateY(0) rotate(-4deg); } 50% { transform: translateY(-3px) rotate(4deg); } }
+@keyframes xm-ring { 0%, 60%, 100% { transform: rotate(0); } 70% { transform: rotate(14deg); } 80% { transform: rotate(-12deg); } 90% { transform: rotate(6deg); } }
+
+/* Home hero panel (PC): ornaments hang at the top, a decorated tree with presents stands at the bottom */
+html[data-season="christmas"] .hl-hero-panel { position: relative; }
+html[data-season="christmas"] .hl-hero-panel::before {
+  content: ""; position: absolute; top: 0; right: clamp(12px, 5%, 48px); width: clamp(120px, 10.5vw, 168px); aspect-ratio: 170 / 230;
+  background: url("../../public/season/ornaments.svg") center top / contain no-repeat;
+  transform-origin: 50% 0; animation: xm-sway 5s ease-in-out infinite alternate; pointer-events: none;
+}
+html[data-season="christmas"] .hl-hero-panel::after {
+  content: ""; position: absolute; right: clamp(12px, 5%, 48px); bottom: clamp(16px, 3vh, 32px); width: clamp(150px, 13vw, 210px); aspect-ratio: 240 / 280;
+  background: url("../../public/season/tree.svg") center bottom / contain no-repeat; pointer-events: none;
+}
+@keyframes xm-sway { from { transform: rotate(-3deg); } to { transform: rotate(3deg); } }
+
+/* Christmas Day in the month's schedule gets a holly sprig */
+html[data-season="christmas"] .bd-month li[data-date$="-12-25"] .bd-day::after {
+  content: ""; display: inline-block; width: 1.9em; height: 1.2em; margin-left: .45em; vertical-align: -.25em;
+  background: url("../../public/season/holly.svg") center / contain no-repeat;
+}
+
+/* Section corners */
+html[data-season="christmas"] .hl-cast, html[data-season="christmas"] .hl-menu, html[data-season="christmas"] .hl-misaki { position: relative; }
+html[data-season="christmas"] .hl-cast { background: url("../../public/season/flake.svg") 0 0 / 300px 300px repeat, var(--pink); }
+html[data-season="christmas"] .hl-cast::after {
+  content: ""; position: absolute; top: clamp(4px, 1vw, 14px); right: var(--gutter); width: clamp(150px, 13vw, 200px); aspect-ratio: 260 / 170;
+  background: url("../../public/season/presents.svg") center / contain no-repeat; pointer-events: none;
+}
+html[data-season="christmas"] .hl-menu::after {
+  content: ""; position: absolute; top: clamp(4px, 1vw, 12px); right: var(--gutter); width: clamp(130px, 12vw, 180px); aspect-ratio: 220 / 120;
+  background: url("../../public/season/cookies.svg") center / contain no-repeat; pointer-events: none;
+}
+html[data-season="christmas"] .hl-misaki { background: url("../../public/season/flake.svg") 30px 40px / 300px 300px repeat, linear-gradient(180deg, var(--bg), var(--sage)); }
+html[data-season="christmas"] .hl-misaki::after {
+  content: ""; position: absolute; right: var(--gutter); bottom: clamp(8px, 1.4vw, 20px); width: clamp(96px, 9vw, 140px); aspect-ratio: 160 / 200;
+  background: url("../../public/season/snowman.svg") center bottom / contain no-repeat; pointer-events: none;
+  transform-origin: 50% 100%; animation: xm-wobble 4s ease-in-out infinite;
+}
+@keyframes xm-wobble { 0%, 100% { transform: rotate(-2deg); } 50% { transform: rotate(2deg); } }
+
+/* Small accents */
+html[data-season="christmas"] .hl-steps li::before { border-color: var(--pine); color: var(--pine); }
+html[data-season="christmas"] .hl-rules li::before { color: var(--berry); }
+html[data-season="christmas"] .hl-loop-bars button[aria-current="true"] i { height: 3px; background: repeating-linear-gradient(-45deg, var(--berry) 0 4px, #fff 4px 7px); }
+html[data-season="christmas"] .hl-strip-track a:hover .hl-strip-photo { box-shadow: 0 0 0 3px #fff, 0 0 0 5px var(--berry), 0 12px 28px rgba(47, 110, 75, .2); }
+
+/* Footer: a snowy row of little trees and presents rises over its top edge */
+html[data-season="christmas"] .sx-footer { position: relative; margin-top: clamp(70px, 7vw, 100px); border-top: 0; background: #fff; }
+html[data-season="christmas"] .sx-footer::before {
+  content: ""; position: absolute; left: 0; right: 0; bottom: calc(100% - 2px); height: clamp(80px, 8vw, 110px);
+  background: url("../../public/season/trees-row.svg") left bottom / auto 100% repeat-x; pointer-events: none;
+}
+
+@media (max-width: 900px) {
+  html[data-season="christmas"] .hl-hero-panel::before, html[data-season="christmas"] .hl-hero-panel::after { display: none; }
+  html[data-season="christmas"] .sx-header::after { top: calc(100% - 9px); height: 40px; background-size: 151px 40px; }
+  html[data-season="christmas"] .hl-cast::after { width: 120px; top: 2px; }
+  /* The title icon makes the member heading and its link too wide for one line: keep the title whole, the link drops below */
+  html[data-season="christmas"] .hl-cast-head { flex-wrap: wrap; row-gap: 4px; }
+  html[data-season="christmas"] .hl-cast-head .sx-h2 { white-space: nowrap; }
+  html[data-season="christmas"] .hl-menu::after { width: 110px; top: 2px; }
+  html[data-season="christmas"] .hl-misaki::after { width: 84px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-season="christmas"] .sx-header::after, html[data-season="christmas"] .sx-h2::before, html[data-season="christmas"] .cd-status h2::before,
+  html[data-season="christmas"] .hl-hero-panel::before, html[data-season="christmas"] .hl-misaki::after { animation: none; }
+}

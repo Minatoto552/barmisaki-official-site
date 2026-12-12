@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 170">
+  <ellipse cx="130" cy="160" rx="120" ry="9" fill="#2c2628" opacity=".08"/>
+  <!-- candy canes leaning behind -->
+  <g transform="translate(40 18) rotate(-14)">
+    <path d="M0 140 V26 C0 10 10 2 22 2 C34 2 42 11 42 22 C42 28 38 32 33 32 C28 32 24 28 24 23 C24 20 23 18 21 18 C18 18 16 21 16 26 V140 Z" fill="#fff" stroke="#ecd3d6"/>
+    <g fill="#e2363f"><path d="M0 132 L16 122 V114 L0 124 Z M0 108 L16 98 V90 L0 100 Z M0 84 L16 74 V66 L0 76 Z M0 60 L16 50 V42 L0 52 Z M2 32 L16 20 V28 L4 38 Z M20 4 L30 2 L20 18 L14 14 Z M34 10 L42 16 L34 24 L28 20 Z"/></g>
+  </g>
+  <g transform="translate(206 26) rotate(12)">
+    <path d="M0 130 V24 C0 9 9 2 20 2 C31 2 38 10 38 20 C38 25 34 29 30 29 C25 29 22 26 22 21 C22 18 21 17 19 17 C16 17 14 19 14 24 V130 Z" fill="#fff" stroke="#ecd3d6"/>
+    <g fill="#3f8a5e"><path d="M0 122 L14 113 V106 L0 115 Z M0 100 L14 91 V84 L0 93 Z M0 78 L14 69 V62 L0 71 Z M0 56 L14 47 V40 L0 49 Z M2 30 L14 19 V26 L4 35 Z M18 4 L28 2 L18 17 L12 13 Z M31 9 L38 15 L31 22 L26 18 Z"/></g>
+  </g>
+  <!-- big red present -->
+  <g transform="translate(58 64)">
+    <rect x="0" y="16" width="86" height="76" rx="5" fill="#e2363f"/>
+    <rect x="-5" y="4" width="96" height="18" rx="4" fill="#f04a53"/>
+    <rect x="37" y="4" width="12" height="88" fill="#ffd34d"/>
+    <rect x="0" y="22" width="86" height="4" fill="#000" opacity=".08"/>
+    <path d="M43 4 C30 -16 10 -10 20 0 C25 6 36 5 43 4 Z M43 4 C56 -16 76 -10 66 0 C61 6 50 5 43 4 Z" fill="#ffd34d"/>
+    <circle cx="43" cy="4" r="5" fill="#e8b631"/>
+    <g fill="#fff" opacity=".55"><circle cx="14" cy="44" r="2"/><circle cx="70" cy="70" r="2"/><circle cx="18" cy="78" r="2"/><circle cx="68" cy="40" r="2"/></g>
+  </g>
+  <!-- pink present -->
+  <g transform="translate(138 92)">
+    <rect x="0" y="12" width="62" height="54" rx="4" fill="#f7a3bf"/>
+    <rect x="-4" y="2" width="70" height="14" rx="3" fill="#ffbdd2"/>
+    <rect x="27" y="2" width="9" height="64" fill="#ffffff"/><rect x="0" y="34" width="62" height="8" fill="#ffffff"/>
+    <path d="M31 2 C22 -12 8 -8 15 0 Z M31 2 C40 -12 54 -8 47 0 Z" fill="#ffffff"/>
+    <g fill="#e2363f" opacity=".8"><path d="M10 22 l1.4 3 3 1.4 -3 1.4 -1.4 3 -1.4 -3 -3 -1.4 3 -1.4z"/><path d="M50 52 l1.4 3 3 1.4 -3 1.4 -1.4 3 -1.4 -3 -3 -1.4 3 -1.4z"/></g>
+  </g>
+  <!-- small green present -->
+  <g transform="translate(18 116)">
+    <rect x="0" y="8" width="44" height="34" rx="3" fill="#3f8a5e"/>
+    <rect x="-3" y="0" width="50" height="11" rx="2.5" fill="#4fa070"/>
+    <rect x="18" y="0" width="8" height="42" fill="#ffffff"/>
+    <path d="M22 0 C15 -10 5 -6 11 0 Z M22 0 C29 -10 39 -6 33 0 Z" fill="#ffffff"/>
+  </g>
+  <!-- sparkles -->
+  <g fill="#ffd04a"><path d="M232 12 l2 4.6 4.6 2 -4.6 2 -2 4.6 -2 -4.6 -4.6 -2 4.6 -2z"/><path d="M16 74 l1.6 3.6 3.6 1.6 -3.6 1.6 -1.6 3.6 -1.6 -3.6 -3.6 -1.6 3.6 -1.6z"/></g>
+</svg>

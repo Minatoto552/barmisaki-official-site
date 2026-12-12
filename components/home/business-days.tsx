@@ -69,7 +69,7 @@ export function BusinessDays({ schedule, variant }: { schedule: BusinessDay[]; v
       {days.length ? <ul>
         {days.map((day) => {
           const state = status(day);
-          return <li key={day.id} className={day === next ? 'is-next' : state === 'done' ? 'is-done' : undefined} aria-current={day === next ? 'date' : undefined}>
+          return <li key={day.id} data-date={day.date} className={day === next ? 'is-next' : state === 'done' ? 'is-done' : undefined} aria-current={day === next ? 'date' : undefined}>
             <span className="bd-day">{shortDate(day.date)}<small>（{weekday(day.date)}）</small>{labelText(day) && <span className="bd-day-kind">{labelText(day)}</span>}</span>
             <span className="bd-hours">{state === 'done' ? '終了' : timeText(day)}</span>
           </li>;

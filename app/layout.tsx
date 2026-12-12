@@ -3,6 +3,9 @@ import './globals.css';
 import { withBase } from '@/lib/base-path';
 import { NewsAuto } from '@/components/news/news-auto';
 import { notices } from './site';
+import { SEASON } from '@/lib/season';
+import { Snowfall } from '@/components/season/snowfall';
+import '@/components/season/christmas.css';
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL
   ?? 'https://barmisaki-official-site.vercel.app';
@@ -27,12 +30,12 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="ja">
+  return <html lang="ja" data-season={SEASON ?? undefined}>
     <head>
       <link rel="preconnect" href="https://fonts.googleapis.com" />
       <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
       <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Shippori+Mincho:wght@500;600&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" />
     </head>
-    <body>{children}<NewsAuto notices={notices} /></body>
+    <body>{children}{SEASON === 'christmas' && <Snowfall />}<NewsAuto notices={notices} /></body>
   </html>;
 }
