@@ -134,7 +134,10 @@ body > main.sx { margin-inline: 0; }
 .nd-link a:hover { background: #2c2628; color: #fff; }
 .nb { font-size: 14px; line-height: 2; overflow-wrap: anywhere; }
 .nb p { margin: 0 0 1.1em; }
-.nb h3 { margin: 1.8em 0 .5em; font: 500 16px/1.7 "Shippori Mincho", "Yu Mincho", serif; letter-spacing: .08em; }
+.nb :is(h3, h4, h5) { margin: 1.8em 0 .5em; font: 600 16px/1.65 "Shippori Mincho", "Yu Mincho", serif; letter-spacing: .04em; }
+.nb h3 { font-size: clamp(21px, 3.5vw, 26px); }
+.nb h4 { font-size: clamp(18px, 3vw, 20px); }
+.nb strong { font-weight: 700; }
 .nb ul { margin: 0 0 1.1em; padding-left: 1.3em; }
 .nb li { margin: .1em 0; }
 .nb hr { margin: 1.8em 0; border: 0; border-top: 1px solid #e4dfdb; }
