@@ -21,6 +21,8 @@ export const metadata: Metadata = {
     type: 'website',
     images: [{ url: withBase('/barmisaki-share-card.jpg'), width: 1200, height: 630, alt: 'BarMisakiのロゴと店内' }],
   },
+  // Google Search Console ownership check (<meta name="google-site-verification">).
+  verification: { google: 'gVMtbvl6h7hd-E_3REx5gA6FYuIHxHAeMn3dFJ6J2n4' },
   twitter: {
     card: 'summary_large_image',
     title: 'BarMisaki | VRChat Bar Event',
