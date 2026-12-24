@@ -6,6 +6,8 @@ import { notices } from './site';
 import { SEASON } from '@/lib/season';
 import { Snowfall } from '@/components/season/snowfall';
 import '@/components/season/christmas.css';
+import '@/components/site/motion.css';
+import { SiteMotion } from '@/components/site/motion';
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL
   ?? 'https://barmisaki-official-site.vercel.app';
@@ -38,6 +40,6 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
       <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Shippori+Mincho:wght@500;600&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" />
     </head>
-    <body>{children}{SEASON === 'christmas' && <Snowfall />}<NewsAuto notices={notices} /></body>
+    <body>{children}<SiteMotion />{SEASON === 'christmas' && <Snowfall />}<NewsAuto notices={notices} /></body>
   </html>;
 }

@@ -1,0 +1,75 @@
+/* Notice reader (components/news/news-dialog.tsx), opened on a visit or from the NEWS list.
+   It rises in over a blurred backdrop; the top is a dark band with the date in large numerals and the title,
+   the text sits on the light panel below, and the actions stay at the bottom. Overrides the plain version in site.css. */
+html .nd-backdrop { background: rgba(26, 20, 22, .55); -webkit-backdrop-filter: blur(8px) saturate(1.1); backdrop-filter: blur(8px) saturate(1.1); animation: nd-fade .45s ease both; }
+html .nd-backdrop[data-leaving] { animation: nd-fade-out .26s ease both; }
+html .nd { width: min(720px, 100%); border-radius: 6px; overflow: hidden; box-shadow: 0 30px 80px rgba(20, 10, 12, .45); animation: nd-in .7s cubic-bezier(.22, 1, .36, 1) both; }
+html .nd-backdrop[data-leaving] .nd { animation: nd-out .26s ease both; }
+html .nd-scroll { padding: 0; }
+
+/* Dark band: red line drawn along the top, a light passing once, then tags, date and title rising in turn */
+html .nd-head {
+  position: relative; overflow: hidden;
+  padding: 52px clamp(24px, 5vw, 56px) 36px;
+  background: linear-gradient(150deg, #2e2628 0%, #231c1e 55%, #3b1a20 100%); color: #f6efeb;
+}
+html .nd-head::before {
+  content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px;
+  background: linear-gradient(90deg, #b3121a, #e0444c, #b3121a); transform-origin: left; animation: nd-line .9s .25s cubic-bezier(.65, 0, .35, 1) both;
+}
+html .nd-head::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, .12) 50%, transparent 65%);
+  transform: translateX(-110%); animation: nd-sheen 1.6s .45s cubic-bezier(.22, 1, .36, 1) both;
+}
+html .nd-tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 !important; animation: nd-rise .7s .1s cubic-bezier(.22, 1, .36, 1) both; }
+html .nd-tags em, html .nd-tags span { display: inline-block; padding: 4px 12px; border-radius: 999px; font-style: normal; font-size: 11px; line-height: 1.5; letter-spacing: .14em; }
+html .nd-tags em { background: #b3121a; color: #fff; }
+html .nd-tags span { border: 1px solid rgba(255, 255, 255, .28); color: #d9cdca; }
+html .nd-date { display: flex; align-items: baseline; gap: 12px; margin-top: 18px; animation: nd-rise .8s .18s cubic-bezier(.22, 1, .36, 1) both; }
+html .nd-date b { font: 200 clamp(56px, 9vw, 96px)/1 "Outfit", sans-serif; letter-spacing: -.01em; color: #fff; }
+html .nd-date i { font-style: normal; color: #e0444c; }
+html .nd-date small { font: 400 13px "Outfit", sans-serif; letter-spacing: .22em; color: #b8aba8; }
+html .nd .nd-title {
+  margin: 16px 0 0; padding: 0; border: 0; color: #fff;
+  font: 500 clamp(20px, 2.4vw, 28px)/1.55 "Shippori Mincho", "Yu Mincho", serif; letter-spacing: .06em;
+  animation: nd-rise .8s .28s cubic-bezier(.22, 1, .36, 1) both;
+}
+
+/* Text on the light panel */
+html .nd-main { padding: 32px clamp(24px, 5vw, 56px) 32px; animation: nd-fade .8s .35s ease both; }
+html .nd-link a { border: 0; border-radius: 999px; background: #b3121a; color: #fff; }
+html .nd-link a:hover { background: #8e0e15; color: #fff; }
+
+/* Close button on the dark band */
+html .nd-close { top: 14px; right: 14px; border: 1px solid rgba(255, 255, 255, .28); background: rgba(255, 255, 255, .08); color: #fff; transition: background .25s, transform .4s cubic-bezier(.34, 1.56, .64, 1); }
+html .nd-close:hover { background: #b3121a; border-color: #b3121a; transform: rotate(90deg); }
+html .nd-close:focus-visible { outline-color: #fff; }
+
+/* Actions at the bottom of the panel */
+html .nd-actions { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px clamp(20px, 5vw, 56px); border-top: 1px solid #ebe4e0; background: #fff; }
+html .nd-actions a, html .nd-actions button { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 22px; border-radius: 999px; font: 500 13px/1 "Zen Kaku Gothic New", sans-serif; letter-spacing: .12em; cursor: pointer; transition: background .25s, color .25s, gap .3s, border-color .25s; }
+html .nd-actions a { background: #2c2628; color: #fff; text-decoration: none; }
+html .nd-actions a svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.3; }
+html .nd-actions a:hover { gap: 16px; background: #b3121a; }
+html .nd-actions button { border: 1px solid rgba(44, 38, 40, .45); background: transparent; color: #2c2628; }
+html .nd-actions button:hover { border-color: #2c2628; background: #2c2628; color: #fff; }
+
+@keyframes nd-fade { from { opacity: 0; } }
+@keyframes nd-fade-out { to { opacity: 0; } }
+@keyframes nd-in { from { opacity: 0; transform: translateY(44px) scale(.96); } }
+@keyframes nd-out { to { opacity: 0; transform: translateY(18px) scale(.98); } }
+@keyframes nd-rise { from { opacity: 0; transform: translateY(16px); } }
+@keyframes nd-line { from { transform: scaleX(0); } }
+@keyframes nd-sheen { to { transform: translateX(110%); } }
+
+@media (max-width: 900px) {
+  html .nd-head { padding: 48px 20px 26px; }
+  html .nd-main { padding: 24px 20px 24px; }
+  html .nd-actions { padding: 12px 16px; }
+  html .nd-actions a, html .nd-actions button { padding: 0 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html .nd-backdrop, html .nd, html .nd-head::before, html .nd-head::after, html .nd-tags, html .nd-date, html .nd .nd-title, html .nd-main { animation: none !important; }
+  html .nd-head::after { display: none; }
+}
