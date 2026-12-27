@@ -77,6 +77,8 @@ export function SiteMotion() {
       observer.disconnect();
       mutations.disconnect();
       root.classList.remove('mo-on');
+      // Let the next run (React runs effects twice in development) register whatever has not shown yet.
+      document.querySelectorAll('[data-mo]:not(.is-in)').forEach((element) => element.removeAttribute('data-mo'));
     };
   }, []);
   return null;

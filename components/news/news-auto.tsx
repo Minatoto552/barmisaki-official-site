@@ -20,8 +20,9 @@ export function NewsAuto({ notices }: { notices: NewsItem[] }) {
     if (document.querySelector('meta[http-equiv="refresh"]')) return;
     const latest = notices.filter((notice) => isLive(notice)).sort((a, b) => b.publishAt.localeCompare(a.publishAt))[0];
     if (!latest || seen().includes(latest.id)) return;
-    remember(latest.id);
-    setItem(latest);
+    // While the New Year opening plays, wait until it has shown the page.
+    const timer = window.setTimeout(() => { remember(latest.id); setItem(latest); }, document.documentElement.dataset.nyDawn ? 3200 : 0);
+    return () => window.clearTimeout(timer);
   }, [notices]);
   const close = useCallback(() => setItem(null), []);
   return item ? <NewsDialog item={item} label="最新のお知らせ" onClose={close} /> : null;

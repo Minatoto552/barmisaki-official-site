@@ -11,6 +11,10 @@ import { noticeTitles, excerpt as cutNotice, members, notices, schedule } from '
 import { newsDate, noticeAnchor } from '@/components/site/linked-text';
 import { BusinessDays } from '@/components/home/business-days';
 import { colorTwin, foods } from './menu-data';
+import { SEASON } from '@/lib/season';
+import { NewYearOpening } from '@/components/season/newyear-opening';
+import { NewYearMotion } from '@/components/season/newyear-motion';
+import { Omikuji } from '@/components/season/omikuji';
 import { withBase } from '@/lib/base-path';
 
 // Home: a light, photo-led page. A large one-cast-per-slide visual, then the store, a cast excerpt, rules and
@@ -34,6 +38,7 @@ function More({ href, children, external }: { href: string; children: React.Reac
 export default function Home() {
   return <main className="sx hl">
     <SiteHeader notices={noticeTitles} />
+    {SEASON === 'newyear' && <><NewYearOpening /><NewYearMotion /></>}
     {/* Business nights sit in the visual's left panel on PC and directly under it on phones. */}
     <HeroSlider slides={slides} interval={settings.heroInterval} aside={<BusinessDays schedule={schedule} variant="hero" />} />
     <div className="hl-days-strip"><BusinessDays schedule={schedule} variant="strip" /></div>
@@ -84,6 +89,12 @@ export default function Home() {
       </div>
       <CastStrip casts={castStrip} />
     </section>
+
+    {SEASON === 'newyear' && <Omikuji
+      colors={colorTwin.colors}
+      foods={foods.map((item) => item.name)}
+      casts={members.flatMap((member) => (member.list ? [{ name: member.name, photo: member.list.pc }] : []))}
+    />}
 
     {/* Latest notices, cut short; the full text is on /news. */}
     <section id="news" className="hl-news" aria-labelledby="hl-news-title">

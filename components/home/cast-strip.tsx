@@ -53,7 +53,7 @@ export function CastStrip({ casts }: { casts: StripCast[] }) {
           <span className="hl-strip-photo">
             <picture>
               <source media="(max-width: 900px)" srcSet={withBase(cast.list.sp)} />
-              <img src={withBase(cast.list.pc)} alt="" loading="lazy" draggable={false} width={600} height={800} />
+              <img src={withBase(cast.list.pc)} alt="" loading="eager" fetchPriority="low" draggable={false} width={600} height={800} />
             </picture>
           </span>
           <span className="hl-strip-name">{cast.name}</span>

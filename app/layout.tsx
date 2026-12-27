@@ -5,7 +5,10 @@ import { NewsAuto } from '@/components/news/news-auto';
 import { notices } from './site';
 import { SEASON } from '@/lib/season';
 import { Snowfall } from '@/components/season/snowfall';
+import { Petals } from '@/components/season/petals';
+import { NewYearDawn, NewYearScript } from '@/components/season/newyear-doors';
 import '@/components/season/christmas.css';
+import '@/components/season/newyear.css';
 import '@/components/site/motion.css';
 import { SiteMotion } from '@/components/site/motion';
 
@@ -34,12 +37,17 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="ja" data-season={SEASON ?? undefined}>
+  return <html lang="ja" data-season={SEASON ?? undefined} suppressHydrationWarning>
     <head>
       <link rel="preconnect" href="https://fonts.googleapis.com" />
       <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
       <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Shippori+Mincho:wght@500;600&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" />
+      {SEASON === 'newyear' && <>
+        {/* Brush lettering, only the characters the New Year layer writes with it */}
+        <link rel="stylesheet" href={`https://fonts.googleapis.com/css2?family=Yuji+Boku&display=swap&text=${encodeURIComponent('迎春謹賀新年よいおを大中小末吉みくじ')}`} />
+        <NewYearScript />
+      </>}
     </head>
-    <body>{children}<SiteMotion />{SEASON === 'christmas' && <Snowfall />}<NewsAuto notices={notices} /></body>
+    <body>{SEASON === 'newyear' && <NewYearDawn />}{children}<SiteMotion />{SEASON === 'christmas' && <Snowfall />}{SEASON === 'newyear' && <Petals />}<NewsAuto notices={notices} /></body>
   </html>;
 }
